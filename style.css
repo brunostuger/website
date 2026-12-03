@@ -724,16 +724,3 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-
-/* TEMPORARY: the bar for comparing the three top effects. Delete once Bruno picks. */
-.look-switch {
-  position: fixed; left: 50%; bottom: 1rem; z-index: 30; transform: translateX(-50%);
-  display: flex; align-items: center; gap: .3rem; padding: .35rem;
-  border: 1px solid var(--line-2); border-radius: 99px;
-  background: rgb(16 18 21 / .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font: 500 .75rem var(--mono); white-space: nowrap; box-shadow: 0 12px 32px -12px #000;
-}
-.look-switch span { padding: 0 .5rem 0 .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-.look-switch button { padding: .45rem .8rem; border: 0; border-radius: 99px; background: none; color: #c9ccd1; font: inherit; cursor: pointer; }
-.look-switch button[aria-pressed="true"] { background: var(--green); color: var(--green-ink); }
-@media (max-width: 40rem) { .look-switch span { display: none; } .look-switch button { padding: .5rem .95rem; } }
