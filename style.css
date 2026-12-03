@@ -179,6 +179,11 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .two-tone { font-size: clamp(1.5rem, 2.7vw, 2.375rem); line-height: 1.22; letter-spacing: -.025em; max-width: 46rem; }
 .two-tone h2, .two-tone p { display: inline; font: inherit; }
 .two-tone p { color: var(--muted); }
+/* 01: the headline on its own line, then the gray sentence as a smaller subheadline */
+.two-tone.with-sub h2, .two-tone.with-sub p { display: block; }
+.two-tone.with-sub h2 { text-wrap: balance; } /* even line lengths, no word left alone */
+.two-tone.with-sub p { text-wrap: pretty; }
+.two-tone.with-sub p { margin-top: .9rem; font-size: .66em; line-height: 1.45; letter-spacing: -.01em; }
 
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 5rem; align-items: start; }
 /* Right-hand cards sit a little lower, without pushing anything else down */
