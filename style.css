@@ -544,11 +544,22 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 
 /* 8. Footer */
 .site-footer { border-top: 1px solid var(--line); }
-.footer-row { display: flex; flex-wrap: wrap; gap: .5rem 0; padding-block: 2rem; font: 400 .8125rem var(--mono); color: var(--muted); }
+.footer-inner { display: flex; align-items: center; gap: 1.25rem 1.75rem; padding-block: 2.25rem; }
+/* The logo sits on its own dark tile, like an app icon, and leads back to the top */
+.footer-logo { flex: none; display: block; width: 5.5rem; border-radius: 9.3%; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s; }
+.footer-logo:hover { box-shadow: 0 0 0 1px var(--green), 0 0 24px rgb(69 212 131 / .18); }
+.footer-logo:focus-visible { border-radius: 9.3%; }
+.footer-logo img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.footer-row { display: flex; flex-wrap: wrap; gap: .5rem 0; font: 400 .8125rem var(--mono); color: var(--muted); }
 .footer-row li + li::before { content: "·"; margin-inline: .75rem; color: #50565f; }
 .footer-row a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); }
 .footer-row a:hover { border-color: var(--green); }
-.footer-note { margin-top: -1rem; padding-bottom: 2rem; max-width: 46rem; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.footer-note { margin-top: .875rem; max-width: 46rem; font-size: .75rem; line-height: 1.5; color: var(--muted); }
+/* Phones: the logo goes above the words */
+@media (max-width: 40rem) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-logo { width: 4.75rem; }
+}
 
 /* Motion. Everything here only applies when the page has the "motion" class,
    which a tiny script in index.html sets unless the visitor asked for less motion.
