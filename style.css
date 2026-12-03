@@ -456,6 +456,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
    kept for a call to action or a demo video later. */
 @media (min-width: 60.0625rem) {
   .cards.row-layout { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 4.5rem; } /* same space under the headline as 02 */
+  .at-work .two-tone { max-width: none; } /* 01's headline runs as wide as the cards under it */
   .cards.row-layout .card {
     margin-top: 0; transform: none; padding: 2rem;
     display: grid; column-gap: 2.75rem; align-items: start;
