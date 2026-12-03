@@ -28,7 +28,7 @@ const rand = (min, max) => min + Math.random() * (max - min);
 
 function ripples() {
   const NEAR = 1.2, FAR = 9, SPAN = 32; // how far the floor reaches: near, far, and to each side
-  const SPEED = 1.1; // how fast the rings spread (floor units per second)
+  const SPEED = 1.6; // how fast the rings spread (floor units per second)
   // The two voices: where they stand on the floor and their color
   const voices = [{ x: -2.4, z: 3.2, color: GREEN }, { x: 2.8, z: 4.4, color: BLUE }];
   let w = 0, h = 0, horizon = 0, lift = 0, focal = 0, time = 0;
@@ -42,7 +42,7 @@ function ripples() {
   // How high the floor is at one spot: a slow swell, plus every ring passing through it.
   // Each voice's rings are added up on their own, so the dot can take that voice's color.
   function heightAt(x, z) {
-    const swell = 0.07 * Math.sin(x * 0.55 + time * 0.3) * Math.sin(z * 0.8 - time * 0.2);
+    const swell = 0.07 * Math.sin(x * 0.55 + time * 0.5) * Math.sin(z * 0.8 - time * 0.32);
     let mine = [0, 0, 0]; // green voice, blue voice, mouse
     for (const r of rings) {
       const age = time - r.born;
@@ -80,20 +80,20 @@ function ripples() {
       wait -= dt;
       if (wait <= 0 && !burst.length) {
         const words = 2 + Math.floor(Math.random() * 3);
-        for (let i = 0; i < words; i++) burst.push(time + i * rand(0.5, 0.8));
-        wait = words * 0.65 + rand(2, 3.2);
+        for (let i = 0; i < words; i++) burst.push(time + i * rand(0.35, 0.6));
+        wait = words * 0.48 + rand(1.5, 2.4);
         turn = 1 - turn;
       }
       while (burst.length && burst[0] <= time) {
         burst.shift();
         const v = voices[turn];
-        rings.push({ who: turn, x: v.x + rand(-0.3, 0.3), z: v.z + rand(-0.3, 0.3), born: time, amp: rand(0.6, 1), life: 8 });
+        rings.push({ who: turn, x: v.x + rand(-0.3, 0.3), z: v.z + rand(-0.3, 0.3), born: time, amp: rand(0.6, 1), life: 6 });
       }
       // The mouse makes small ripples where it touches the floor
       if (pointer && pointer.on && pointer.y > horizon + 10 && time - last.t > 0.12 &&
           Math.hypot(pointer.x - last.x, pointer.y - last.y) > 24) {
         const z = lift / (pointer.y - horizon), x = ((pointer.x - w / 2) * z) / focal;
-        if (z > NEAR && z < FAR) rings.push({ who: 2, x, z, born: time, amp: 0.35, life: 5 });
+        if (z > NEAR && z < FAR) rings.push({ who: 2, x, z, born: time, amp: 0.35, life: 4 });
         last = { x: pointer.x, y: pointer.y, t: time };
       }
       rings = rings.filter((r) => time - r.born < r.life);
