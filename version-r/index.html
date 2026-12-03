@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruno Stuger | Solutions Engineer (Version R)</title>
+  <meta name="description" content="Solutions engineer in Mexico City. I sell with live demos and build AI phone agents, API integrations and automations.">
+  <meta name="theme-color" content="#0b0d0b">
+  <link rel="preload" href="../fonts/league-gothic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Hide the headlines before they slide in, but only when motion is allowed.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="name" href="#top">Bruno Stuger</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#at-work">At work</a></li>
+          <li><a href="#customers">Customers</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Top section -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="label">Solutions engineer · Mexico City</p>
+        <h1 id="hero-title" class="poster" data-lines>
+          <span class="ln"><span>I run the demo.</span></span>
+          <span class="ln"><span class="green">Then I build</span></span>
+          <span class="ln"><span class="green">what we sold.</span></span>
+        </h1>
+
+        <div class="hero-foot">
+          <p class="hero-text">Consultative selling and live demos since 2020. About 4 years building AI phone agents, API integrations and automations for small businesses. Bilingual in English and Spanish. Working remotely with US companies since 2022.</p>
+          <div class="hero-actions">
+            <div class="buttons">
+              <a class="btn btn-fill" href="#resume">Download resume</a>
+              <a class="btn btn-line" href="#at-work">See my work
+                <svg class="nudge-down" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v11M1 7.5 6 12.5 11 7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </a>
+            </div>
+            <ul class="small-links">
+              <li><a href="https://github.com/brunostuger">GitHub</a></li>
+              <li><a href="#" data-todo="LinkedIn link">LinkedIn</a></li>
+              <li><a href="mailto:bruno_stuger@hotmail.com">Email</a></li>
+            </ul>
+            <p class="open-to">Open to Solutions Engineer, Implementation, Forward Deployed Engineer and Technical Account Manager roles.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- 2. Numbers strip -->
+    <section class="numbers" aria-label="Numbers" data-reveal>
+      <div class="wrap">
+        <dl class="stats">
+          <div class="stat">
+            <dt>18</dt>
+            <dd>clients I'm the technical contact for</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="approx" aria-hidden="true">~</span><span class="sr-only">about </span>50</dt>
+            <dd>automations moved from Zapier, n8n and Integrately to Cloudflare Workers</dd>
+          </div>
+          <div class="stat">
+            <dt>30&nbsp;min <svg class="arrow" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1.5 21 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr-only">to</span> 3&nbsp;min</dt>
+            <dd>of a person's time per towing company, with my Towbook revenue script</dd>
+          </div>
+          <div class="stat">
+            <dt>12% <svg class="arrow" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1.5 21 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr-only">to</span> 20%</dt>
+            <dd>team close rate while I trained and led the sales team at Sunforce</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3. At work -->
+    <section class="at-work" id="at-work" aria-labelledby="at-work-title">
+      <div class="wrap">
+        <p class="label">01 / At work</p>
+        <h2 id="at-work-title" class="poster-2" data-lines>
+          <span class="ln"><span>Systems I built that</span></span>
+          <span class="ln"><span>small businesses run on.</span></span>
+        </h2>
+        <p class="statement" data-light>These run for SOLARI's clients. The code belongs to the business, so it stays private. Ask me and I'll walk you through how any of them works.</p>
+
+        <div class="work-list">
+          <!-- Card 1: dispatcher -->
+          <article class="work">
+            <div class="work-text">
+              <h3>AI phone dispatcher for towing companies</h3>
+              <p>Answers the phone, quotes the tow by distance, checks which truck the job needs and creates the job in Towbook. I built it, ran the live demos and followed up during the 14-day trials.</p>
+              <p class="built-label">Built with</p>
+              <ul class="chips">
+                <li>ElevenLabs</li><li>Twilio</li><li>Google Maps API</li><li>PostgreSQL</li><li>Towbook</li>
+              </ul>
+            </div>
+
+            <figure class="drawing" data-sequence data-speed="900">
+              <svg viewBox="0 0 400 310" role="img" aria-labelledby="route-title">
+                <title id="route-title">Drawing with made-up data: the agent maps a tow from 1450 Elm St to Westside Auto, 12.4 miles. It picks a flatbed, quotes 185 dollars and creates job 4821 in Towbook.</title>
+                <g class="streets">
+                  <path d="M0 70H400M0 150H400M0 230H400M90 0V310M190 0V310M290 0V310"/>
+                </g>
+                <text class="svg-label" x="20" y="34">Quote by distance</text>
+                <path class="route" data-step pathLength="1" d="M70 236 C 130 236, 120 150, 190 150 S 270 78, 322 78"/>
+                <g class="pin pin-a">
+                  <circle cx="70" cy="236" r="8"/>
+                  <text x="70" y="266" text-anchor="middle">1450 Elm St</text>
+                </g>
+                <g class="pin pin-b" data-step>
+                  <circle class="ping" cx="322" cy="78" r="8"/>
+                  <circle cx="322" cy="78" r="8"/>
+                  <text x="322" y="56" text-anchor="middle">Westside Auto</text>
+                </g>
+                <g class="stamp" data-step><text class="big" x="380" y="200" text-anchor="end">12.4 mi</text></g>
+                <g class="stamp" data-step><text class="chip-text" x="380" y="226" text-anchor="end">Flatbed · AWD car</text></g>
+                <g class="stamp" data-step><text class="big green" x="380" y="272" text-anchor="end">$185</text></g>
+                <g class="stamp done" data-step><text class="svg-label green" x="20" y="296">Job #4821 created in Towbook</text></g>
+              </svg>
+              <figcaption>Sample data</figcaption>
+            </figure>
+          </article>
+
+          <!-- Card 2: call scoring -->
+          <article class="work">
+            <div class="work-text">
+              <h3>Call scoring for Google Ads</h3>
+              <p>Scores every call that comes from Google Ads. Uploads the qualified leads back to Google Ads every day, so the budget goes to the best cities and times of day.</p>
+              <p class="built-label">Built with</p>
+              <ul class="chips">
+                <li>Twilio</li><li>OpenAI</li><li>Slack</li><li>SQL</li>
+              </ul>
+            </div>
+
+            <figure class="drawing" data-sequence data-speed="420">
+              <svg viewBox="0 0 400 300" role="img" aria-labelledby="score-title">
+                <title id="score-title">Drawing with made-up data: eight calls get a score from 0 to 100. Four score 70 or more, count as qualified leads and upload to Google Ads.</title>
+                <text class="svg-label" x="20" y="34">Call scores today</text>
+                <line class="threshold" x1="248" x2="270" y1="30" y2="30"/>
+                <text class="svg-small" x="380" y="34" text-anchor="end">Qualified 70+</text>
+                <line class="threshold" x1="20" x2="380" y1="121" y2="121"/>
+                <line class="baseline" x1="20" x2="380" y1="240" y2="240"/>
+                <!-- Bar height = score x 1.7, so 100 points = 170 pixels. Scores: 86, 34, 92, 18, 77, 45, 64, 88 -->
+                <g class="bars">
+                  <rect data-step class="good" x="30"  y="93.8"  width="30" height="146.2"/>
+                  <rect data-step               x="74"  y="182.2" width="30" height="57.8"/>
+                  <rect data-step class="good" x="118" y="83.6"  width="30" height="156.4"/>
+                  <rect data-step               x="162" y="209.4" width="30" height="30.6"/>
+                  <rect data-step class="good" x="206" y="109.1" width="30" height="130.9"/>
+                  <rect data-step               x="250" y="163.5" width="30" height="76.5"/>
+                  <rect data-step               x="294" y="131.2" width="30" height="108.8"/>
+                  <rect data-step class="good" x="338" y="90.4"  width="30" height="149.6"/>
+                </g>
+                <g class="stamp done" data-step>
+                  <text class="svg-label green" x="20" y="274">4 leads uploaded to Google Ads</text>
+                </g>
+              </svg>
+              <figcaption>Sample data</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="compare" href="../version-n/">Preview: Version R · switch to N</a>
+</body>
+</html>
