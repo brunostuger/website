@@ -9,7 +9,7 @@ I built it with Claude Code, Anthropic's coding tool. I decided what the site sa
 ## How it's built
 
 - Plain HTML, CSS and JavaScript. No framework and no build step: the files in this folder are the site.
-- The HTML, CSS and JavaScript come to about 36 KB compressed. Fonts are served from the site itself, so the page asks no other server for anything.
+- The HTML, CSS and JavaScript come to about 36 KB compressed. Fonts are served from the site itself. The only outside file is Cloudflare's visitor counter (Web Analytics), which uses no cookies.
 - All the motion is hand-written, with no animation library: canvas for the moving backgrounds, CSS and a little JavaScript for the rest.
 - If a visitor's device is set to "reduce motion", the animations turn off and every drawing shows its finished picture. The call player then shows the whole call as one still wave instead of scrolling it.
 - The call player loads the 0.8 MB recording only when someone presses play.
