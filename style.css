@@ -518,7 +518,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .story p + p { margin-top: 1.1rem; }
 .sub-label { margin-top: 3.5rem; font: 500 .8125rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #c9ccd1; }
 .rows { margin-top: 1.25rem; }
-.rows.facts { margin-top: 2.5rem; border-bottom: 1px solid var(--line); }
+.rows.facts { margin-top: 0; border-bottom: 1px solid var(--line); } /* continues straight after the skills, with no empty band */
 .row { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .row dt { color: var(--text); font-size: .9375rem; padding-top: .15rem; }
 .row dd { color: var(--muted); font-size: .9375rem; }
