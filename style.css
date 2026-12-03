@@ -528,6 +528,14 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 /* 7. Contact */
 .contact-title { font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.06; letter-spacing: -.035em; }
 .contact-text { margin-top: 1.25rem; max-width: 34rem; color: var(--muted); font-size: 1.125rem; }
+/* A small smiling robot after "Hopefully even French in the future", for a bit of humor */
+.robot { display: inline-block; width: 1.35em; height: 1.35em; margin-left: .15em; vertical-align: -.3em; overflow: visible; }
+.robot-line { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.robot-dot, .robot-eye { fill: var(--green); }
+.robot-eye { transform-box: fill-box; transform-origin: center; }
+/* It blinks now and then */
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.motion .robot-eye { animation: blink 4.5s ease-in-out 2s infinite; }
 .contact-list { display: grid; gap: .9rem; margin-top: 2rem; font: 400 .9375rem var(--mono); }
 .contact-list div { display: flex; align-items: center; gap: 1rem; }
 .contact-list dt { display: inline-flex; align-items: center; gap: .7rem; width: 7.5rem; flex: none; color: var(--muted); }
