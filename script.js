@@ -897,3 +897,22 @@ function scrollMotion() {
   });
 }
 scrollMotion();
+
+// TEMPORARY: a switch at the bottom of the screen to compare two layouts for the cards
+// in 01 on computers: two columns (as they are) or side by side, one card per row.
+// It remembers the last pick. Delete this and the "rows" styles once Bruno picks.
+(function layoutSwitch() {
+  const cards = document.querySelector("#at-work .cards");
+  if (!cards) return;
+  const bar = document.createElement("div");
+  bar.className = "layout-switch";
+  bar.innerHTML = '<span>Demos layout</span><button type="button" data-v="grid">Two columns</button><button type="button" data-v="rows">Side by side</button>';
+  const show = (v) => {
+    cards.classList.toggle("rows", v === "rows");
+    bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    localStorage.setItem("cardLayout", v);
+  };
+  bar.addEventListener("click", (e) => { if (e.target.dataset.v) show(e.target.dataset.v); });
+  document.body.append(bar);
+  show(localStorage.getItem("cardLayout") === "rows" ? "rows" : "grid");
+})();
