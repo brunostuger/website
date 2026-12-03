@@ -263,6 +263,76 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .dir { display: flex; align-items: center; gap: .35rem; margin-bottom: .2rem; font-size: .62rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .convo .app .dir { justify-content: flex-end; }
 
+/* Call player: the real call. Its wave scrolls past a fixed green line, edge to edge
+   across the card, like tape passing a tape head. Green = agent, blue = caller. */
+.call { margin-top: 1.5rem; }
+.call [data-ui][hidden] { display: none; }
+.call-top { display: flex; align-items: center; gap: .9rem; }
+.call-play {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border: 0; border-radius: 50%;
+  background: var(--green); color: var(--green-ink); cursor: pointer;
+  transition: background-color .2s;
+}
+.call-play:hover { background: #6be29f; }
+.call-play svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.call-play .i-pause, .call.is-playing .call-play .i-play { display: none; }
+.call.is-playing .call-play .i-pause { display: block; }
+.call.is-playing .call-play { animation: pulse 1.6s infinite; }
+/* While the file is still loading, a thin ring spins around the button */
+.call.is-loading .call-play::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid transparent; border-top-color: var(--green);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+.call-title { font-weight: 500; font-size: 1rem; line-height: 1.3; }
+.call-meta { margin-top: .2rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+.call-tape {
+  position: relative; margin: 1.1rem -1.75rem 0; border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, transparent, rgb(69 212 131 / .05) 50%, transparent), #0c0d0f;
+}
+.call-tape:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: -2px; }
+.call-wave {
+  display: block; width: 100%; height: 6rem; cursor: grab; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.call-wave:active { cursor: grabbing; }
+/* The clock hangs under the green line, like the counter on a tape deck */
+.call-time {
+  position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%);
+  padding: .1rem .55rem; border: 1px solid var(--line-2); border-radius: 99px; background: var(--panel);
+  font: 400 .72rem/1.4 var(--mono); font-variant-numeric: tabular-nums; color: #c9ccd1; white-space: nowrap;
+  pointer-events: none;
+}
+.call-wave:focus-visible { outline: none; }
+.call.calm .call-wave { -webkit-mask-image: none; mask-image: none; cursor: pointer; }
+.call-caption { min-height: 3.1em; margin-top: 1.35rem; font-size: .9375rem; line-height: 1.55; color: #dfe1e5; }
+.call-hint { color: var(--muted); }
+.call-caption .who { margin-right: .55rem; }
+/* Speaker labels, in the captions and in the written call */
+.call .who { font: 500 .68rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+[data-who="agent"] .who { color: var(--green); }
+[data-who="caller"] .who { color: #60a5fa; }
+[data-who="app"] .who { color: var(--green); padding: .15rem .4rem; border: 1px dashed rgb(69 212 131 / .6); border-radius: 5px; }
+[data-who="app"] .said { color: var(--green); }
+.bleep { padding: 0 .35rem; border-radius: 4px; background: rgb(255 255 255 / .1); font: 400 .8em var(--mono); color: #c9ccd1; }
+.call-key { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .55rem; font: 400 .72rem var(--mono); color: var(--muted); }
+.call-key li { display: inline-flex; align-items: center; gap: .45rem; }
+.call-key li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+.call-key .k-caller::before { background: #60a5fa; }
+.call-key .k-app::before { width: 12px; height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--green); }
+.call-audio { display: block; width: 100%; margin-top: 1rem; }
+/* "Read the call": the full call as text, for anyone who can't or doesn't want to listen */
+.call-more { margin-top: 1rem; border-top: 1px dashed var(--line-2); padding-top: .85rem; }
+.call-more summary { cursor: pointer; width: fit-content; font: 500 .8125rem var(--mono); color: #c9ccd1; }
+.call-more summary:hover { color: var(--text); }
+.call-lines { display: grid; gap: .5rem; max-height: 22rem; overflow-y: auto; margin-top: .85rem; padding-right: .5rem; font-size: .875rem; line-height: 1.5; color: #c9ccd1; }
+.call-lines li { display: grid; grid-template-columns: 2.6rem 4.6rem 1fr; align-items: baseline; }
+.call-lines .at { font: 400 .72rem var(--mono); color: var(--muted); }
+.call-lines .who { justify-self: start; }
+
 /* Workflow drawing: one logo per step, joined by a line that turns green as the work moves down */
 .pipe { padding: 1rem 1rem 1.1rem; }
 .pipe li { position: relative; display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; padding-bottom: .85rem; opacity: .3; transition: opacity .35s; }
@@ -529,6 +599,10 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .lanes { padding-inline: .8rem; }
   .convo { padding-inline: .8rem; }
   .convo li { max-width: 92%; }
+  .call-tape { margin-inline: -1.25rem; }
+  .call-wave { height: 5rem; }
+  .call-lines li { grid-template-columns: 2.4rem 1fr; row-gap: .15rem; }
+  .call-lines .who, .call-lines .said { grid-column: 2; }
   .pipe { padding-inline: .8rem; }
   .sync { grid-template-columns: 1fr; gap: .75rem; }
   .sync-line { width: 1px; height: 1.25rem; margin-left: 1rem; }

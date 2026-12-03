@@ -133,6 +133,75 @@
               <p class="card-desc">An ElevenLabs voice agent answers the towing company's phone. At key moments in the call it asks my app on Cloudflare what to do next, and the app measures the distance, picks the truck, prices the tow and creates the job in Towbook. I also ran the live demos and the 14-day trial follow-ups.</p>
             </div>
 
+            <!-- Call player: a real test call. While it plays, the call's own wave scrolls
+                 past a fixed line, colored by who is talking, with captions underneath.
+                 Without JavaScript, the browser's plain audio player shows instead. -->
+            <div class="call" role="group" aria-labelledby="call-title" data-wave="audio/dispatcher-call-wave.json" data-bleeps="1.06 1.72, 135.29 135.90">
+              <div class="call-top">
+                <button class="call-play" type="button" aria-label="Play the call" data-ui hidden>
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
+                <div>
+                  <p class="call-title" id="call-title">Hear it take a real call</p>
+                  <p class="call-meta">Test call · company name bleeped</p>
+                </div>
+              </div>
+              <div class="call-tape" data-ui hidden>
+                <canvas class="call-wave" tabindex="0" role="slider" aria-label="Position in the call" aria-valuemin="0" aria-valuemax="137" aria-valuenow="0" aria-valuetext="0:00 of 2:17"></canvas>
+                <p class="call-time" aria-hidden="true"><span data-now>0:00</span> / 2:17</p>
+              </div>
+              <p class="call-caption" aria-hidden="true" data-ui hidden><span class="call-hint">Captions show here while the call plays.</span></p>
+              <ul class="call-key" aria-hidden="true" data-ui hidden>
+                <li class="k-agent">Agent</li><li class="k-caller">Caller</li><li class="k-app">My Cloudflare app</li>
+              </ul>
+              <audio class="call-audio" controls preload="none" src="audio/dispatcher-call.mp3"></audio>
+              <details class="call-more">
+                <summary>Read the call</summary>
+                <ol class="call-lines">
+                  <li data-who="agent" data-start="1.00" data-end="3.10"><span class="at">0:01</span><span class="who">Agent</span><span class="said"><span class="bleep">beep</span>, this is Daniel. How can I help you?</span></li>
+                  <li data-who="caller" data-start="4.08" data-end="7.40"><span class="at">0:04</span><span class="who">Caller</span><span class="said">Hey, Daniel. I wanted to get a quote.</span></li>
+                  <li data-who="caller" data-start="8.00" data-end="16.48"><span class="at">0:08</span><span class="who">Caller</span><span class="said">I need a tow from Prairie and 132nd in Hawthorne,</span></li>
+                  <li data-who="caller" data-start="16.60" data-end="21.32"><span class="at">0:16</span><span class="who">Caller</span><span class="said">and I need to go to 712 West Lawrence Avenue.</span></li>
+                  <li data-who="agent" data-start="22.45" data-end="23.96"><span class="at">0:22</span><span class="who">Agent</span><span class="said">Okay, one sec. I'll pull that up.</span></li>
+                  <li data-who="app" data-start="24.00" data-end="27.50" data-label="Checks both addresses"><span class="at">0:24</span><span class="who">My app</span><span class="said">Checks both addresses</span></li>
+                  <li data-who="agent" data-start="27.58" data-end="28.55"><span class="at">0:27</span><span class="who">Agent</span><span class="said">Let me confirm with you.</span></li>
+                  <li data-who="agent" data-start="28.60" data-end="34.97"><span class="at">0:28</span><span class="who">Agent</span><span class="said">I have you at the cross streets of South Prairie Avenue and West 132nd Street in Hawthorne. Is that correct?</span></li>
+                  <li data-who="caller" data-start="35.60" data-end="36.05"><span class="at">0:35</span><span class="who">Caller</span><span class="said">Yeah.</span></li>
+                  <li data-who="agent" data-start="36.75" data-end="40.70"><span class="at">0:36</span><span class="who">Agent</span><span class="said">All right, I'm not finding West Lawrence Avenue the way I heard it.</span></li>
+                  <li data-who="agent" data-start="40.80" data-end="42.72"><span class="at">0:40</span><span class="who">Agent</span><span class="said">Can you say the street name one more time?</span></li>
+                  <li data-who="caller" data-start="45.95" data-end="50.12"><span class="at">0:45</span><span class="who">Caller</span><span class="said">712 West Florence Avenue.</span></li>
+                  <li data-who="agent" data-start="50.85" data-end="52.28"><span class="at">0:50</span><span class="who">Agent</span><span class="said">One sec, I'll pull that up.</span></li>
+                  <li data-who="app" data-start="52.35" data-end="55.90" data-label="Finds the drop-off in two cities"><span class="at">0:52</span><span class="who">My app</span><span class="said">Finds the drop-off in two cities</span></li>
+                  <li data-who="agent" data-start="56.00" data-end="57.81"><span class="at">0:56</span><span class="who">Agent</span><span class="said">That address is in more than one city.</span></li>
+                  <li data-who="agent" data-start="57.81" data-end="62.25"><span class="at">0:57</span><span class="who">Agent</span><span class="said">There's Inglewood about four miles from the car, Los Angeles about five miles.</span></li>
+                  <li data-who="caller" data-start="62.28" data-end="62.84"><span class="at">1:02</span><span class="who">Caller</span><span class="said">It's Inglewood.</span></li>
+                  <li data-who="agent" data-start="63.60" data-end="64.90"><span class="at">1:03</span><span class="who">Agent</span><span class="said">Okay, the one in Inglewood.</span></li>
+                  <li data-who="agent" data-start="64.95" data-end="67.04"><span class="at">1:04</span><span class="who">Agent</span><span class="said">What's the year, make, and model of the vehicle?</span></li>
+                  <li data-who="caller" data-start="68.60" data-end="77.38"><span class="at">1:08</span><span class="who">Caller</span><span class="said">It's a 2015 Volkswagen Civic.</span></li>
+                  <li data-who="agent" data-start="78.00" data-end="79.81"><span class="at">1:18</span><span class="who">Agent</span><span class="said">Gotcha. And what color is it?</span></li>
+                  <li data-who="caller" data-start="80.50" data-end="81.20"><span class="at">1:20</span><span class="who">Caller</span><span class="said">It's red.</span></li>
+                  <li data-who="agent" data-start="81.80" data-end="83.70"><span class="at">1:21</span><span class="who">Agent</span><span class="said">All right. Can you tell me what's wrong with the vehicle?</span></li>
+                  <li data-who="caller" data-start="84.70" data-end="87.64"><span class="at">1:24</span><span class="who">Caller</span><span class="said">Yes. I don't know. I think there's some issues with the alternator.</span></li>
+                  <li data-who="agent" data-start="88.40" data-end="90.22"><span class="at">1:28</span><span class="who">Agent</span><span class="said">Okay. Does it go into neutral? Do you know?</span></li>
+                  <li data-who="caller" data-start="92.18" data-end="95.19"><span class="at">1:32</span><span class="who">Caller</span><span class="said">It does.</span></li>
+                  <li data-who="agent" data-start="95.70" data-end="98.34"><span class="at">1:35</span><span class="who">Agent</span><span class="said">Perfect. One moment for the quote, please.</span></li>
+                  <li data-who="app" data-start="98.40" data-end="100.38" data-label="Flags “Volkswagen Civic”"><span class="at">1:38</span><span class="who">My app</span><span class="said">Flags "Volkswagen Civic" for the agent to check</span></li>
+                  <li data-who="agent" data-start="100.44" data-end="102.24"><span class="at">1:40</span><span class="who">Agent</span><span class="said">Oh, one more thing before I get you the price.</span></li>
+                  <li data-who="agent" data-start="102.50" data-end="105.62"><span class="at">1:42</span><span class="who">Agent</span><span class="said">Just checking. The Civic is a Honda. Is yours a Honda Civic?</span></li>
+                  <li data-who="caller" data-start="105.88" data-end="109.14"><span class="at">1:48</span><span class="who">Caller</span><span class="said">Yes.</span></li>
+                  <li data-who="agent" data-start="109.58" data-end="111.39"><span class="at">1:49</span><span class="who">Agent</span><span class="said">All right. One moment for the quote, please.</span></li>
+                  <li data-who="app" data-start="111.45" data-end="115.95" data-label="Prices the tow: $150"><span class="at">1:51</span><span class="who">My app</span><span class="said">Prices the tow: $150, a driver in 30 to 45 minutes</span></li>
+                  <li data-who="agent" data-start="116.02" data-end="117.70"><span class="at">1:56</span><span class="who">Agent</span><span class="said">Okay, so it's going to be $150.</span></li>
+                  <li data-who="agent" data-start="118.20" data-end="121.33"><span class="at">1:58</span><span class="who">Agent</span><span class="said">I can have a driver there in about 30 to 45 minutes.</span></li>
+                  <li data-who="agent" data-start="121.55" data-end="123.32"><span class="at">2:01</span><span class="who">Agent</span><span class="said">Would you like me to get this going for you?</span></li>
+                  <li data-who="caller" data-start="124.74" data-end="129.34"><span class="at">2:04</span><span class="who">Caller</span><span class="said">Um... I'll think about it.</span></li>
+                  <li data-who="agent" data-start="130.22" data-end="134.24"><span class="at">2:10</span><span class="who">Agent</span><span class="said">No problem. Just call us back from this same number, and we'll pick up right where we left off.</span></li>
+                  <li data-who="agent" data-start="134.46" data-end="136.54"><span class="at">2:14</span><span class="who">Agent</span><span class="said">Thanks for calling <span class="bleep">beep</span>. Take care.</span></li>
+                </ol>
+              </details>
+            </div>
+
             <div class="card-show">
               <figure class="drawing" data-sequence>
                 <div class="screen" role="img" aria-label="Drawing with made-up data: Twilio connects a call to the ElevenLabs agent. The agent asks where the car is. It sends the pickup and drop-off to Bruno's app on Cloudflare. The app uses Google Maps to measure 12.4 miles, picks a flatbed for an all-wheel-drive car and quotes 185 dollars. The agent offers the price, and the app creates job 4821 in Towbook.">
