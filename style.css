@@ -432,10 +432,10 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .db-foot { display: flex; align-items: center; gap: .55rem; padding: .75rem 1rem; border-top: 1px solid var(--line); color: var(--muted); opacity: .3; transition: opacity .35s, color .35s; }
 .db-foot.on { opacity: 1; color: #c9ccd1; }
 
-/* The cards in 01 have two layouts on computers. "rows" (the one in use) puts each card
-   on its own row; without it they sit in two columns. To switch back to two columns,
-   remove "rows" from <div class="cards rows"> in index.html. Phones and tablets stack
-   the cards either way. */
+/* The cards in 01 have two layouts on computers. "row-layout" (the one in use) puts each
+   card on its own row; without it they sit in two columns. To switch back to two columns,
+   remove "row-layout" from <div class="cards row-layout"> in index.html. Phones and
+   tablets stack the cards either way. */
 
 /* Two columns: the last card spans the full width, words and tech on the left,
    drawing and result on the right */
@@ -451,12 +451,12 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .card-wide .drawing { margin-top: 0; }
 .card-wide .specs { grid-area: specs; align-self: end; }
 
-/* Rows: words on the left from the top (title, sentences, call player, Tech and
+/* Row layout: words on the left from the top (title, sentences, call player, Tech and
    Requirements), drawing and result on the right. Any space left under the words is
    kept for a call to action or a demo video later. */
 @media (min-width: 60.0625rem) {
-  .cards.rows { grid-template-columns: 1fr; gap: 1.75rem; }
-  .cards.rows .card {
+  .cards.row-layout { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 4.5rem; } /* same space under the headline as 02 */
+  .cards.row-layout .card {
     margin-top: 0; transform: none; padding: 2rem;
     display: grid; column-gap: 2.75rem; align-items: start;
     grid-template-columns: .8fr 1.2fr; /* the drawing gets more room than the words */
@@ -464,13 +464,13 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
     grid-template-areas: "head show" "call show" "specs show" ". show";
   }
   /* The dispatcher's words side also holds the call player, so it gets a bit more room */
-  .cards.rows .card:first-child { grid-template-columns: 1.05fr 1fr; }
-  .cards.rows .card-head { grid-area: head; }
-  .cards.rows .call { grid-area: call; }
-  .cards.rows .card-show { grid-area: show; }
-  .cards.rows .specs { grid-area: specs; }
-  .cards.rows .drawing { margin-top: 0; }
-  .cards.rows .call-tape { margin-inline: 0; } /* stays inside the words side instead of reaching the card's edges */
+  .cards.row-layout .card:first-child { grid-template-columns: 1.05fr 1fr; }
+  .cards.row-layout .card-head { grid-area: head; }
+  .cards.row-layout .call { grid-area: call; }
+  .cards.row-layout .card-show { grid-area: show; }
+  .cards.row-layout .specs { grid-area: specs; }
+  .cards.row-layout .drawing { margin-top: 0; }
+  .cards.row-layout .call-tape { margin-inline: 0; } /* stays inside the words side instead of reaching the card's edges */
 }
 
 /* Sections 4 to 7 share the same spacing and a thin line on top */
@@ -698,7 +698,7 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .pillar:nth-child(n+3) { border-top: 1px solid var(--line); }
   .section-head { grid-template-columns: 1fr; gap: 1rem; }
   .big-num { font-size: 4.5rem; margin-top: .75rem; }
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; margin-top: 3rem; } /* same space under the headline as 02 */
   .card-offset { transform: none; }
   .card-wide { display: block; margin-top: 0; }
   .card-wide .drawing { margin-top: 1.5rem; }
