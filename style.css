@@ -137,6 +137,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .hero-title span { display: block; }
 .hero-title .lo { color: var(--muted); }
 .hero-text { margin-top: 1.75rem; max-width: 38rem; color: var(--muted); font-size: 1.125rem; }
+.hero-text-phone { display: none; } /* phones get the intro as two shorter paragraphs instead */
 .hero .buttons { margin-top: 2.25rem; }
 .small-links { display: flex; gap: 1.5rem; margin-top: 2rem; font: 400 .875rem var(--mono); }
 .small-links a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
@@ -736,7 +737,10 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .site-nav ul { flex-direction: column; gap: 0; padding: .5rem; }
   .site-nav a { padding: .8rem .9rem; border-radius: 12px; font-size: 1.0625rem; color: var(--text); }
   .hero { --head: 3.9rem; padding-bottom: 3.5rem; }
-  .hero-text { font-size: 1.0625rem; }
+  .hero-text { font-size: 1rem; }
+  .hero-text-wide { display: none; }
+  .hero-text-phone { display: block; }
+  .hero-text-phone .hero-text + .hero-text { margin-top: .9rem; }
   .open-to { margin-top: 2.5rem; padding-top: 1.5rem; }
   .role-chips li { font-size: .8125rem; }
   /* Pillars stack, with the icon on the left */
