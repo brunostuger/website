@@ -544,10 +544,9 @@ function scrollMotion() {
   }, { rootMargin: "0px 0px -8% 0px" });
   items.forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
 
-  // Result numbers count up from 0 the first time they show. Results with an arrow
-  // ("300 → 30") stay still: counting there made the line longer than the final one,
-  // so on phones it wrapped and the page jumped. Screen readers get the finished
-  // sentence right away.
+  // Money and percent results ("$800", "+7%") count up from 0 the first time they show.
+  // The others stay still: "300 → 30" got longer while counting and made phones jump,
+  // and "2X" counting 0, 1, 2 looks odd. Screen readers get the finished sentence right away.
   const counted = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -564,7 +563,7 @@ function scrollMotion() {
   document.querySelectorAll(".result-big").forEach((p) => {
     const sentence = p.textContent;
     const parts = sentence.split(/(\d+)/); // the numbers end up in the odd places
-    if (parts.length < 2 || sentence.includes("→")) return;
+    if (parts.length < 2 || !/[$%]/.test(sentence)) return;
     const from = parts.map((part, i) => (i % 2 ? 0 : part)); // numbers start at 0, words stay
     const said = document.createElement("span");
     said.className = "sr-only";
