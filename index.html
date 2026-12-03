@@ -124,193 +124,368 @@
         </div>
 
         <div class="cards">
-          <!-- Card 1: dispatcher -->
-          <article class="card">
-            <div class="card-text">
-              <h3>AI phone dispatcher for towing companies.</h3>
-              <p>Answers the phone, quotes the tow by distance, checks which truck the job needs and creates the job in Towbook. I built it, ran the live demos and followed up during the 14-day trials.</p>
+          <!-- Card 1: AI phone dispatcher. The drawing is the call itself: the agent talks,
+               and at key moments it asks Bruno's app on Cloudflare what to do next. -->
+          <article class="card" aria-labelledby="work-1">
+            <div class="card-head">
+              <p class="card-kicker">Voice AI</p>
+              <h3 class="card-title" id="work-1">AI phone dispatcher for towing companies</h3>
+              <p class="card-desc">An ElevenLabs voice agent answers the towing company's phone. At key moments in the call it asks my app on Cloudflare what to do next, and the app measures the distance, picks the truck, prices the tow and creates the job in Towbook. I also ran the live demos and the 14-day trial follow-ups.</p>
             </div>
 
-            <figure class="drawing" data-sequence>
-              <div class="screen" role="img" aria-label="Drawing with made-up data: a towing call moves through six steps. The agent answers, takes the pickup and drop-off, picks a flatbed, quotes 185 dollars for 12.4 miles and creates job 4821 in Towbook.">
-                <div class="screen-bar">
-                  <span class="live"><span class="live-dot"></span>Live call</span>
-                  <span class="timer" data-timer>00:00</span>
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with made-up data: Twilio connects a call to the ElevenLabs agent. The agent asks where the car is. It sends the pickup and drop-off to Bruno's app on Cloudflare. The app uses Google Maps to measure 12.4 miles, picks a flatbed for an all-wheel-drive car and quotes 185 dollars. The agent offers the price, and the app creates job 4821 in Towbook.">
+                  <div class="screen-bar">
+                    <span class="live"><span class="live-dot"></span>Live call</span>
+                    <span class="timer" data-timer>00:00</span>
+                  </div>
+                  <div class="lanes">
+                    <span><img src="img/logos/elevenlabs.svg" alt="" width="14" height="14">ElevenLabs agent</span>
+                    <span>My Cloudflare app<img src="img/logos/cloudflare-workers.svg" alt="" width="14" height="14"></span>
+                  </div>
+                  <ol class="convo">
+                    <li data-step class="sys"><img src="img/logos/twilio.svg" alt="" width="14" height="14">Twilio connects a new call</li>
+                    <li data-step class="agent">"Thanks for calling Acme Towing. Where's the car, and where is it going?"</li>
+                    <li data-step class="agent ask"><span class="dir">Asks the app →</span>pickup 1450 Elm St · drop-off Westside Auto · AWD</li>
+                    <li data-step class="app"><span class="dir"><img src="img/logos/google-maps.svg" alt="" width="12" height="12">← App answers</span>12.4&nbsp;mi · flatbed for AWD · quote <b>$185</b></li>
+                    <li data-step class="agent">"It's $185 with a flatbed. Should I send the truck?"</li>
+                    <li data-step class="app done"><span class="dir"><img src="img/logos/towbook.png" alt="" width="12" height="12">Caller said yes</span>Job #4821 created in Towbook</li>
+                  </ol>
                 </div>
-                <ol class="flow">
-                  <li data-step><span class="k">Answer</span><span class="v">"Thanks for calling. Where's the car?"</span></li>
-                  <li data-step><span class="k">Pickup</span><span class="v">1450 Elm St</span></li>
-                  <li data-step><span class="k">Drop-off</span><span class="v">Westside Auto · 12.4&nbsp;mi</span></li>
-                  <li data-step><span class="k">Truck</span><span class="v">Flatbed (AWD car)</span></li>
-                  <li data-step><span class="k">Quote</span><span class="v">$185</span></li>
-                  <li data-step class="done"><span class="k">Towbook</span><span class="v">Job #4821 created</span></li>
-                </ol>
-              </div>
-              <figcaption>Sample data</figcaption>
-            </figure>
+                <figcaption>Sample data</figcaption>
+              </figure>
 
-            <div class="built">
-              <p class="built-label">Built with</p>
-              <ul class="tags">
-                <li>ElevenLabs</li><li>Twilio</li><li>Google Maps API</li><li>PostgreSQL</li><li>Towbook</li>
-              </ul>
+              <div class="result">
+                <p class="result-label">Result</p>
+                <p class="result-big">A price on the spot</p>
+                <p class="result-text">Callers get a price by distance while they're still on the phone. Booked jobs go straight into Towbook, so nobody types them in.</p>
+              </div>
             </div>
+
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/logos/javascript.svg" alt="" width="15" height="15">JavaScript</li>
+                  <li><img src="img/logos/python.svg" alt="" width="15" height="15">Python</li>
+                  <li><img src="img/icons/database.svg" alt="" width="15" height="15">SQL</li>
+                  <li><img src="img/logos/cloudflare-workers.svg" alt="" width="15" height="15">Cloudflare Workers</li>
+                  <li><img src="img/logos/elevenlabs.svg" alt="" width="15" height="15">ElevenLabs</li>
+                  <li><img src="img/logos/twilio.svg" alt="" width="15" height="15">Twilio</li>
+                  <li><img src="img/logos/google-maps.svg" alt="" width="15" height="15">Google Maps API</li>
+                  <li><img src="img/logos/towbook.png" alt="" width="15" height="15">Towbook</li>
+                </ul></dd>
+              </div>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>Voice agent design</li><li>Tool calls during a live call</li><li>REST APIs and webhooks</li><li>Distance-based pricing</li><li>Prompt engineering</li><li>Live demos and trials</li>
+                </ul></dd>
+              </div>
+            </dl>
           </article>
 
-          <!-- Card 2: call scoring -->
-          <article class="card card-offset">
-            <div class="card-text">
-              <h3>Call scoring for Google Ads.</h3>
-              <p>Scores every call that comes from Google Ads. Uploads the qualified leads back to Google Ads every day, so the budget goes to the best cities and times of day.</p>
+          <!-- Card 2: call scoring engine. The drawing follows one call from Twilio to Google Ads. -->
+          <article class="card card-offset" aria-labelledby="work-2">
+            <div class="card-head">
+              <p class="card-kicker">AI and data</p>
+              <h3 class="card-title" id="work-2">AI call scoring engine that tells Google Ads which calls made money</h3>
+              <p class="card-desc">Every call from an ad gets transcribed on Cloudflare, then OpenAI scores it for price pushback, mood and whether the caller took the quote, and tags the city, day and time. At the end of each day a timed worker matches calls to real jobs, adjusts each call's value and uploads only the converted leads to Google Ads.</p>
             </div>
 
-            <figure class="drawing" data-sequence>
-              <div class="screen" role="img" aria-label="Drawing with made-up data: five calls get a score from 0 to 100. Three score above 70 and are marked qualified, then they upload to Google Ads.">
-                <div class="screen-bar">
-                  <span>Calls from ads · today</span>
-                  <span class="muted">Score</span>
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with made-up data: one call moves through six steps. Twilio sends the finished call to Bruno's Worker. Cloudflare turns it into text. OpenAI scores it: low price pushback, friendly mood, quote accepted, Austin on Tuesday at 2:14 PM. The call is saved in SQL. At the end of the day a timed worker finds the job, marks it converted and raises its value because it's a high-value service in a target city. Only converted calls, 3 of 9 today, upload to Google Ads.">
+                  <div class="screen-bar">
+                    <span>Call #0412 · from Google Ads</span>
+                    <span class="muted">Tue</span>
+                  </div>
+                  <ol class="pipe">
+                    <li data-step>
+                      <span class="node"><img src="img/logos/twilio.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Twilio</span><span class="pipe-v">Call ends, sent to my Worker</span></p>
+                        <p class="chips"><span>3 min 12 s</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/cloudflare.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Cloudflare</span><span class="pipe-v">Turns the call into text</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/openai.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">OpenAI</span><span class="pipe-v">Scores the call</span></p>
+                        <p class="chips"><span>Price pushback: low</span><span>Mood: friendly</span><span class="good">Quote accepted</span><span>Austin · Tue 2:14 PM</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/icons/database.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">SQL</span><span class="pipe-v">Logs the call and its score</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/icons/clock.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">End of day</span><span class="pipe-v">Matches calls to real jobs</span></p>
+                        <p class="chips"><span class="good">Converted</span><span>Value up: target city</span></p>
+                      </div>
+                    </li>
+                    <li data-step class="done">
+                      <span class="node"><img src="img/logos/google-ads.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Google Ads</span><span class="pipe-v">Gets only converted calls</span></p>
+                        <p class="chips"><span class="good">3 of 9 uploaded</span></p>
+                      </div>
+                    </li>
+                  </ol>
                 </div>
-                <ul class="calls">
-                  <li data-step style="--score: 86"><span class="num">(555) 014-2290</span><span class="bar"><i></i></span><span class="tag good">86</span></li>
-                  <li data-step style="--score: 34"><span class="num">(555) 017-6634</span><span class="bar"><i></i></span><span class="tag">34</span></li>
-                  <li data-step style="--score: 92"><span class="num">(555) 011-0458</span><span class="bar"><i></i></span><span class="tag good">92</span></li>
-                  <li data-step style="--score: 18"><span class="num">(555) 019-3317</span><span class="bar"><i></i></span><span class="tag">18</span></li>
-                  <li data-step style="--score: 77"><span class="num">(555) 012-8805</span><span class="bar"><i></i></span><span class="tag good">77</span></li>
-                </ul>
-                <div class="upload" data-step>
-                  <span>Upload to Google Ads</span>
-                  <span class="upload-bar"><i></i></span>
-                  <span class="muted">3 leads</span>
-                </div>
+                <figcaption>Sample data</figcaption>
+              </figure>
+
+              <div class="result">
+                <p class="result-label">Result</p>
+                <p class="result-big">Ads learn from real jobs</p>
+                <p class="result-text">Google Ads only sees calls that turned into paying jobs, each with its real value. That guides the budget by city and time of day.</p>
               </div>
-              <figcaption>Sample data</figcaption>
-            </figure>
-
-            <div class="built">
-              <p class="built-label">Built with</p>
-              <ul class="tags">
-                <li>Twilio</li><li>OpenAI</li><li>Slack</li><li>SQL</li>
-              </ul>
             </div>
+
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/logos/javascript.svg" alt="" width="15" height="15">JavaScript</li>
+                  <li><img src="img/icons/database.svg" alt="" width="15" height="15">SQL</li>
+                  <li><img src="img/logos/cloudflare-workers.svg" alt="" width="15" height="15">Cloudflare Workers</li>
+                  <li><img src="img/logos/twilio.svg" alt="" width="15" height="15">Twilio</li>
+                  <li><img src="img/logos/openai.svg" alt="" width="15" height="15">OpenAI API</li>
+                  <li><img src="img/logos/google-ads.svg" alt="" width="15" height="15">Google Ads</li>
+                  <li><img src="img/logos/slack.svg" alt="" width="15" height="15">Slack</li>
+                </ul></dd>
+              </div>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>Speech to text</li><li>LLM scoring prompts</li><li>Webhooks</li><li>Scheduled jobs</li><li>Offline conversion uploads</li><li>Data modeling</li>
+                </ul></dd>
+              </div>
+            </dl>
           </article>
 
-          <!-- Card 3: Towbook revenue sync. The drawing is a Slack message that starts the sync. -->
-          <article class="card">
-            <div class="card-text">
-              <h3>Towbook revenue sync.</h3>
-              <p>Finds each ad call in Towbook, checks if the job was completed or canceled, and works out the real revenue after card fees. Then it sends the numbers to Google Sheets and Google Ads. A Slack message starts it, and it runs on a Mac or in the cloud.</p>
+          <!-- Card 3: Towbook revenue report. The drawing follows one day: Slack → Worker → Towbook → owner's PDF. -->
+          <article class="card" aria-labelledby="work-3">
+            <div class="card-head">
+              <p class="card-kicker">Browser automation</p>
+              <h3 class="card-title" id="work-3">Browser robot that turns Towbook jobs into a daily ad profit report</h3>
+              <p class="card-desc">A Slack bot sends the day's unique ad calls to a Cloudflare Worker. The Worker uses Puppeteer to log in to the towing company's Towbook, finds each call's job, and works out the revenue after card fees. The owner gets a daily PDF with the ad calls, the revenue they brought, the day's total revenue and the ad spend.</p>
             </div>
-            <p class="result"><span class="result-label">Result</span>About 30 minutes of manual work per towing company, down to about 3 minutes of a person's time.</p>
 
-            <figure class="drawing" data-sequence>
-              <div class="screen" role="img" aria-label="Drawing with made-up data: in Slack, Bruno asks the revenue bot to run last week for Acme Towing. The bot logs in to Towbook and finds 14 ad calls: 11 completed and 3 canceled. It works out 2,960 dollars after card fees and sends the numbers to Google Sheets and Google Ads.">
-                <div class="screen-bar">
-                  <span># revenue-sync</span>
-                  <span class="muted">Slack</span>
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with made-up data: a day of ad calls for Acme Towing moves through six steps. Every Google Ads call posts in a Slack channel. A Slack bot sends a file of 14 unique calls, with callbacks removed, to a Cloudflare Worker. The Worker runs Puppeteer, logs in to Towbook and finds 11 completed jobs and 3 canceled, 2,960 dollars after card fees. It adds the day's ad spend of 410 dollars from Google Ads. The owner gets a PDF report: 14 ad calls, 2,960 dollars of ad revenue, 6,480 dollars of revenue for the day and 410 dollars of ad spend.">
+                  <div class="screen-bar">
+                    <span>Daily ad report · Acme Towing</span>
+                    <span class="muted">Today</span>
+                  </div>
+                  <ol class="pipe">
+                    <li data-step>
+                      <span class="node"><img src="img/logos/slack.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">#ad-calls</span><span class="pipe-v">Every Google Ads call posts here</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/slack.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Slack bot</span><span class="pipe-v">Sends a CSV of unique calls</span></p>
+                        <p class="chips"><span>14 calls</span><span>Callbacks removed</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/puppeteer.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Worker + Puppeteer</span><span class="pipe-v">Opens a robot browser</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/towbook.png" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Towbook</span><span class="pipe-v">Looks up each call's job</span></p>
+                        <p class="chips"><span class="good">11 completed</span><span>3 canceled</span><span>$2,960 after card fees</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/google-ads.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Google Ads</span><span class="pipe-v">Adds the day's ad spend</span></p>
+                      </div>
+                    </li>
+                    <li data-step class="done">
+                      <span class="node"><img src="img/icons/report.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Owner</span><span class="pipe-v">Gets the daily PDF</span></p>
+                        <div class="report">
+                          <p><span>Ad calls</span><b>14</b></p>
+                          <p><span>Ad revenue</span><b>$2,960</b></p>
+                          <p><span>Day's revenue</span><b>$6,480</b></p>
+                          <p><span>Ad spend</span><b>$410</b></p>
+                        </div>
+                      </div>
+                    </li>
+                  </ol>
                 </div>
-                <div class="chat">
-                  <div class="msg">
-                    <span class="avatar">B</span>
-                    <div class="msg-body">
-                      <p class="who">Bruno <span class="time">9:02 AM</span></p>
-                      <p data-step>@revenue-bot run Acme Towing, last week</p>
+                <figcaption>Sample data</figcaption>
+              </figure>
+
+              <div class="result">
+                <p class="result-label">Result</p>
+                <p class="result-big">300 → 30 minutes a day</p>
+                <p class="result-text">About 30 minutes of manual work per towing company became about 3 minutes of a person's time. At about 10 companies a day, that's about 300 minutes down to 30.</p>
+              </div>
+            </div>
+
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/logos/javascript.svg" alt="" width="15" height="15">JavaScript</li>
+                  <li><img src="img/logos/puppeteer.svg" alt="" width="15" height="15">Puppeteer</li>
+                  <li><img src="img/logos/cloudflare-workers.svg" alt="" width="15" height="15">Cloudflare Workers</li>
+                  <li><img src="img/logos/slack.svg" alt="" width="15" height="15">Slack API</li>
+                  <li><img src="img/logos/towbook.png" alt="" width="15" height="15">Towbook</li>
+                  <li><img src="img/logos/google-ads.svg" alt="" width="15" height="15">Google Ads</li>
+                  <li><img src="img/logos/google-sheets.svg" alt="" width="15" height="15">Google Sheets</li>
+                </ul></dd>
+              </div>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>Browser automation</li><li>Keeping logins alive</li><li>Removing duplicate calls</li><li>CSV handling</li><li>Revenue and fee math</li><li>Automated PDF reports</li>
+                </ul></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Card 4: automations moved onto serverless code. -->
+          <article class="card card-offset" aria-labelledby="work-4">
+            <div class="card-head">
+              <p class="card-kicker">Architecture</p>
+              <h3 class="card-title" id="work-4">Moved our automations onto serverless code and cut about $800 a month</h3>
+              <p class="card-desc">Rebuilt about 50 Zapier, n8n and Integrately automations as Cloudflare Workers and Slack bots. Also moved client websites from WordPress, Webflow and Unbounce to GitHub and Cloudflare.</p>
+            </div>
+
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with made-up data: five jobs move one by one. Automations move from Zapier, n8n and Integrately to Cloudflare Workers and a Slack bot, and a client website moves from WordPress to Cloudflare. At the end, all the code lives on GitHub and deploys to Cloudflare.">
+                  <div class="screen-bar">
+                    <span>Moving to Cloudflare</span>
+                    <span class="muted"><span data-count>0</span> of 5 moved</span>
+                  </div>
+                  <ul class="moves">
+                    <li data-step><span class="job">lead-alert</span><span class="from"><img src="img/logos/zapier.svg" alt="" width="12" height="12">Zapier</span><span class="to-arrow">→</span><span class="to"><img src="img/logos/cloudflare-workers.svg" alt="" width="12" height="12">Worker</span></li>
+                    <li data-step><span class="job">missed-call</span><span class="from"><img src="img/logos/n8n.svg" alt="" width="20" height="8">n8n</span><span class="to-arrow">→</span><span class="to"><img src="img/logos/cloudflare-workers.svg" alt="" width="12" height="12">Worker</span></li>
+                    <li data-step><span class="job">ad-report</span><span class="from"><img src="img/logos/integrately.png" alt="" width="12" height="12">Integrately</span><span class="to-arrow">→</span><span class="to"><img src="img/logos/slack.svg" alt="" width="12" height="12">Slack bot</span></li>
+                    <li data-step><span class="job">form-to-crm</span><span class="from"><img src="img/logos/zapier.svg" alt="" width="12" height="12">Zapier</span><span class="to-arrow">→</span><span class="to"><img src="img/logos/cloudflare-workers.svg" alt="" width="12" height="12">Worker</span></li>
+                    <li data-step class="done"><span class="job">website</span><span class="from"><img src="img/logos/wordpress.svg" alt="" width="12" height="12">WordPress</span><span class="to-arrow">→</span><span class="to"><img src="img/logos/cloudflare.svg" alt="" width="12" height="12">Cloudflare</span></li>
+                  </ul>
+                  <p class="moves-foot"><img src="img/logos/github.svg" alt="" width="14" height="14">All code on GitHub · deploys to Cloudflare</p>
+                </div>
+                <figcaption>Sample data</figcaption>
+              </figure>
+
+              <div class="result">
+                <p class="result-label">Result</p>
+                <p class="result-big">About $800 a month saved</p>
+                <p class="result-text">About 50 paid automations now run as Cloudflare Workers and Slack bots, in code we keep on GitHub.</p>
+              </div>
+            </div>
+
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/logos/javascript.svg" alt="" width="15" height="15">JavaScript</li>
+                  <li><img src="img/logos/cloudflare-workers.svg" alt="" width="15" height="15">Cloudflare Workers</li>
+                  <li><img src="img/logos/slack.svg" alt="" width="15" height="15">Slack API</li>
+                  <li><img src="img/logos/github.svg" alt="" width="15" height="15">GitHub</li>
+                </ul></dd>
+              </div>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>Solution architecture</li><li>Webhooks and APIs</li><li>Cost review</li><li>Website migration</li><li>Version control</li>
+                </ul></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Card 5: solar pipelines (wide card on big screens: words left, drawing right) -->
+          <article class="card card-wide" aria-labelledby="work-5">
+            <div class="card-head">
+              <p class="card-kicker">CRM integrations</p>
+              <h3 class="card-title" id="work-5">Pipelines built from the ground up</h3>
+              <p class="card-desc">The solar company started with no systems, so I built every integration. Won deals in our Pipedrive went into the installers' Salesforce through their API, so each project was tracked from equipment to install. UtilityAPI let homeowners share their power bill history online.</p>
+            </div>
+
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with made-up data: a homeowner shares 12 months of power bills through UtilityAPI. The deal is won in Pipedrive and sent through the API to the installer's Salesforce as project 2207, which moves from equipment to installed. Customer and ad data is logged to PostgreSQL for SQL reports.">
+                  <div class="screen-bar">
+                    <span>Project #2207</span>
+                    <span class="muted">Pipedrive → Salesforce</span>
+                  </div>
+                  <div class="bills" data-step>
+                    <p class="bills-head"><span>Power bills · last 12 months</span><span class="shared"><img src="img/logos/utilityapi.png" alt="" width="12" height="12">Shared via UtilityAPI</span></p>
+                    <div class="bill-bars">
+                      <i style="--h: 55; --n: 0"></i><i style="--h: 50; --n: 1"></i><i style="--h: 48; --n: 2"></i><i style="--h: 57; --n: 3"></i>
+                      <i style="--h: 72; --n: 4"></i><i style="--h: 90; --n: 5"></i><i style="--h: 100; --n: 6"></i><i style="--h: 97; --n: 7"></i>
+                      <i style="--h: 82; --n: 8"></i><i style="--h: 63; --n: 9"></i><i style="--h: 52; --n: 10"></i><i style="--h: 58; --n: 11"></i>
                     </div>
+                    <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
                   </div>
-                  <div class="msg">
-                    <span class="avatar bot">R</span>
-                    <div class="msg-body">
-                      <p class="who">revenue-bot <span class="app">App</span> <span class="time">9:02 AM</span></p>
-                      <p data-step>Logged in to Towbook. Found 14 ad calls.</p>
-                      <p data-step>11 completed · 3 canceled</p>
-                      <p data-step>Revenue after card fees: <b>$2,960</b></p>
-                      <p data-step class="sent">✓ Sent to Google Sheets and Google Ads</p>
-                    </div>
+                  <div class="sync">
+                    <p class="sync-node" data-step><span class="node"><img src="img/logos/pipedrive.png" alt="" width="18" height="18"></span><span><b>Pipedrive</b>Deal won</span></p>
+                    <span class="sync-line"><i></i><em>API</em></span>
+                    <p class="sync-node" data-step><span class="node"><img src="img/logos/salesforce.svg" alt="" width="18" height="18"></span><span><b>Installer's Salesforce</b>Project created</span></p>
                   </div>
+                  <ol class="stages">
+                    <li data-step>Equipment bought</li>
+                    <li data-step class="done">Installed</li>
+                  </ol>
+                  <p class="db-foot" data-step><img src="img/logos/postgresql.svg" alt="" width="14" height="14">Customer and ad data logged for SQL reports</p>
                 </div>
+                <figcaption>Sample data</figcaption>
+              </figure>
+
+              <div class="result">
+                <p class="result-label">Result</p>
+                <p class="result-big">+7% projects sold</p>
+                <p class="result-text">SQL on ad and customer data moved the budget to the best audiences. UtilityAPI took away the biggest sales objection and made proposals more accurate.</p>
               </div>
-              <figcaption>Sample data</figcaption>
-            </figure>
-
-            <div class="built">
-              <p class="built-label">Built with</p>
-              <ul class="tags">
-                <li>Puppeteer</li><li>Cloudflare Workers</li><li>Slack</li><li>Integrately</li><li>Google Ads</li>
-              </ul>
             </div>
-          </article>
 
-          <!-- Card 4: off Zapier -->
-          <article class="card card-offset">
-            <div class="card-text">
-              <h3>Off Zapier and onto code.</h3>
-              <p>Replaced about 50 Zapier, n8n and Integrately automations with Cloudflare Workers and Slack bots. Moved client sites from WordPress, Webflow and Unbounce to GitHub and Cloudflare.</p>
-            </div>
-            <p class="result"><span class="result-label">Result</span>About $800 a month saved.</p>
-
-            <figure class="drawing" data-sequence>
-              <div class="screen" role="img" aria-label="Drawing with made-up data: five jobs move one by one. Four automations move from Zapier, n8n and Integrately to Cloudflare Workers, and a client website moves from WordPress to Cloudflare.">
-                <div class="screen-bar">
-                  <span>Moving to Cloudflare</span>
-                  <span class="muted"><span data-count>0</span> of 5 moved</span>
-                </div>
-                <ul class="moves">
-                  <li data-step><span class="job">lead-alert</span><span class="from">Zapier</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
-                  <li data-step><span class="job">missed-call</span><span class="from">n8n</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
-                  <li data-step><span class="job">ad-report</span><span class="from">Integrately</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
-                  <li data-step><span class="job">form-to-sheet</span><span class="from">Zapier</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
-                  <li data-step class="done"><span class="job">website</span><span class="from">WordPress</span><span class="to-arrow">→</span><span class="to">Cloudflare</span></li>
-                </ul>
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/icons/database.svg" alt="" width="15" height="15">SQL</li>
+                  <li><img src="img/logos/postgresql.svg" alt="" width="15" height="15">PostgreSQL</li>
+                  <li><img src="img/logos/salesforce.svg" alt="" width="15" height="15">Salesforce API</li>
+                  <li><img src="img/logos/pipedrive.png" alt="" width="15" height="15">Pipedrive</li>
+                  <li><img src="img/logos/utilityapi.png" alt="" width="15" height="15">UtilityAPI</li>
+                </ul></dd>
               </div>
-              <figcaption>Sample data</figcaption>
-            </figure>
-
-            <div class="built">
-              <p class="built-label">Built with</p>
-              <ul class="tags">
-                <li>Cloudflare Workers</li><li>Slack API</li><li>GitHub</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Card 5: solar pipeline (wide card on big screens) -->
-          <article class="card card-wide">
-            <div class="card-text">
-              <h3>Solar sales pipeline.</h3>
-              <p>Sent sold jobs into installers' Salesforce through their API, so each project was tracked from equipment purchase to install. Added UtilityAPI so homeowners could share their power bill history online, which removed the biggest sales objection.</p>
-            </div>
-            <p class="result"><span class="result-label">Result</span>SQL on ad and customer data moved the budget to the best audiences and raised projects sold by 7%.</p>
-
-            <figure class="drawing" data-sequence>
-              <div class="screen" role="img" aria-label="Drawing with made-up data: a homeowner shares 12 months of power bills through UtilityAPI. The sold project goes into the installer's Salesforce and moves from sold to equipment to installed.">
-                <div class="screen-bar">
-                  <span>Project #2207</span>
-                  <span class="muted">Installer's Salesforce</span>
-                </div>
-                <div class="bills" data-step>
-                  <p class="bills-head"><span>Power bills · last 12 months</span><span class="shared">✓ Shared via UtilityAPI</span></p>
-                  <div class="bill-bars">
-                    <i style="--h: 55; --n: 0"></i><i style="--h: 50; --n: 1"></i><i style="--h: 48; --n: 2"></i><i style="--h: 57; --n: 3"></i>
-                    <i style="--h: 72; --n: 4"></i><i style="--h: 90; --n: 5"></i><i style="--h: 100; --n: 6"></i><i style="--h: 97; --n: 7"></i>
-                    <i style="--h: 82; --n: 8"></i><i style="--h: 63; --n: 9"></i><i style="--h: 52; --n: 10"></i><i style="--h: 58; --n: 11"></i>
-                  </div>
-                  <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
-                </div>
-                <ol class="stages">
-                  <li data-step>Sold</li>
-                  <li data-step>Synced</li>
-                  <li data-step>Equipment</li>
-                  <li data-step class="done">Installed</li>
-                </ol>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>API integration</li><li>CRM setup</li><li>Syncing data between CRMs</li><li>Homeowner data sharing</li><li>SQL analytics</li>
+                </ul></dd>
               </div>
-              <figcaption>Sample data</figcaption>
-            </figure>
-
-            <div class="built">
-              <p class="built-label">Built with</p>
-              <ul class="tags">
-                <li>Salesforce API</li><li>UtilityAPI</li><li>PostgreSQL</li><li>SQL</li>
-              </ul>
-            </div>
+            </dl>
           </article>
         </div>
       </div>
@@ -547,6 +722,7 @@
         <li>Built with Claude Code</li>
         <li><a href="https://github.com/brunostuger/website">Site code on GitHub</a></li>
       </ul>
+      <p class="footer-note">Product names and logos belong to their owners. I use them only to show the tools I built with. No endorsement is implied.</p>
     </div>
   </footer>
 </body>
