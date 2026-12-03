@@ -1,0 +1,12 @@
+# Files in this folder that are not part of the live site.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.DS_Store
+.env
+node_modules
+wrangler.jsonc
+worker.js
+/README.md
+tools
