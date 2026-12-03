@@ -432,7 +432,13 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .db-foot { display: flex; align-items: center; gap: .55rem; padding: .75rem 1rem; border-top: 1px solid var(--line); color: var(--muted); opacity: .3; transition: opacity .35s, color .35s; }
 .db-foot.on { opacity: 1; color: #c9ccd1; }
 
-/* Last card spans the full width: words and tech on the left, drawing and result on the right */
+/* The cards in 01 have two layouts on computers. "rows" (the one in use) puts each card
+   on its own row; without it they sit in two columns. To switch back to two columns,
+   remove "rows" from <div class="cards rows"> in index.html. Phones and tablets stack
+   the cards either way. */
+
+/* Two columns: the last card spans the full width, words and tech on the left,
+   drawing and result on the right */
 .card-wide {
   grid-column: 1 / -1;
   margin-top: 7rem; /* clears the lowered card above it */
@@ -445,46 +451,27 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .card-wide .drawing { margin-top: 0; }
 .card-wide .specs { grid-area: specs; align-self: end; }
 
-/* TEMPORARY, to compare with the layout above: "side by side" puts each card on its own
-   row on computers, words on one side and the drawing on the other, zigzagging left and
-   right. Words, call player and Tech rows stack on one side; the drawing and the Result
-   box on the other. The empty 1fr rows above and below take up any leftover height, so
-   the shorter side sits in the middle instead of leaving a hole. */
+/* Rows: words on the left from the top (title, sentences, call player, Tech and
+   Requirements), drawing and result on the right. Any space left under the words is
+   kept for a call to action or a demo video later. */
 @media (min-width: 60.0625rem) {
   .cards.rows { grid-template-columns: 1fr; gap: 1.75rem; }
-  .cards.rows .card, .cards.rows .card-wide {
+  .cards.rows .card {
     margin-top: 0; transform: none; padding: 2rem;
     display: grid; column-gap: 2.75rem; align-items: start;
-    grid-template-columns: .8fr 1.2fr; /* narrower words wrap onto more lines, so both sides end up close in height */
-    grid-template-rows: 1fr auto auto auto 1fr;
-    grid-template-areas: ". show" "head show" "call show" "specs show" ". show";
-  }
-  .cards.rows .card:nth-child(even) {
-    grid-template-columns: 1.2fr .8fr;
-    grid-template-areas: "show ." "show head" "show call" "show specs" "show .";
+    grid-template-columns: .8fr 1.2fr; /* the drawing gets more room than the words */
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "head show" "call show" "specs show" ". show";
   }
   /* The dispatcher's words side also holds the call player, so it gets a bit more room */
   .cards.rows .card:first-child { grid-template-columns: 1.05fr 1fr; }
   .cards.rows .card-head { grid-area: head; }
   .cards.rows .call { grid-area: call; }
-  .cards.rows .card-show { grid-area: show; align-self: center; }
-  .cards.rows .specs { grid-area: specs; align-self: start; }
+  .cards.rows .card-show { grid-area: show; }
+  .cards.rows .specs { grid-area: specs; }
   .cards.rows .drawing { margin-top: 0; }
   .cards.rows .call-tape { margin-inline: 0; } /* stays inside the words side instead of reaching the card's edges */
 }
-
-/* TEMPORARY: the switch for comparing the two layouts. Delete it once Bruno picks. */
-.layout-switch {
-  position: fixed; left: 50%; bottom: 1rem; z-index: 30; transform: translateX(-50%);
-  display: flex; align-items: center; gap: .3rem; padding: .35rem;
-  border: 1px solid var(--line-2); border-radius: 99px;
-  background: rgb(16 18 21 / .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font: 500 .75rem var(--mono); white-space: nowrap; box-shadow: 0 12px 32px -12px #000;
-}
-.layout-switch span { padding: 0 .5rem 0 .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-.layout-switch button { padding: .45rem .8rem; border: 0; border-radius: 99px; background: none; color: #c9ccd1; font: inherit; cursor: pointer; }
-.layout-switch button[aria-pressed="true"] { background: var(--green); color: var(--green-ink); }
-@media (max-width: 60rem) { .layout-switch { display: none; } } /* both layouts look the same below computer size */
 
 /* Sections 4 to 7 share the same spacing and a thin line on top */
 .section { position: relative; padding-block: 7rem; border-top: 1px solid var(--line); }
