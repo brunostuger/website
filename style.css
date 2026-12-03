@@ -1,4 +1,4 @@
-/* Version N: clean "product screen" style.
+/* Bruno Stuger portfolio site: a dark, clean "product screen" style.
    Fonts: IBM Plex Sans (text) and IBM Plex Mono (labels), served from /fonts. */
 
 @font-face { font-family: "Plex Sans"; src: url("fonts/ibm-plex-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -550,7 +550,7 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 .footer-row a:hover { border-color: var(--green); }
 .footer-note { margin-top: -1rem; padding-bottom: 2rem; max-width: 46rem; font-size: .75rem; line-height: 1.5; color: var(--muted); }
 
-/* Motion (Task 3f). Everything here only applies when the page has the "motion" class,
+/* Motion. Everything here only applies when the page has the "motion" class,
    which a tiny script in index.html sets unless the visitor asked for less motion.
    script.js adds "reveal" to what should fade in, then "in" when it scrolls into view. */
 

@@ -1,4 +1,4 @@
-// Version N: small scripts for the menu, the moving backgrounds, the drawings, the call player
+// Small scripts for the menu, the moving backgrounds, the drawings, the call player
 // and the gentle motion as you scroll.
 // Visitors who ask for less motion get still pictures.
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

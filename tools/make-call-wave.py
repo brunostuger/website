@@ -4,7 +4,7 @@ It measures how loud the call is 20 times a second and saves those numbers
 (0 = silent, 100 = loudest) in audio/dispatcher-call-wave.json. The page draws
 one bar per number, so the bars you see are the real recording.
 
-How the call file was made (Task 3e, with ffmpeg):
+How the call file was made (with ffmpeg):
   1. Put a short 1 kHz beep over the client's company name, at 0:01.06-0:01.72
      and 2:15.29-2:15.90. Nothing else was cut.
   2. Raised the volume to a normal web level (-18 LUFS).
