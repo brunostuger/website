@@ -1,5 +1,7 @@
 # Bruno Stuger, portfolio site
 
+Live at **[brunostuger.com](https://brunostuger.com)**.
+
 This is the code for my portfolio site. I'm a solutions engineer in Mexico City. I sell with live demos and build AI phone agents, API integrations and automations. The site shows that work, with drawings that play each workflow step by step and a real test call to the AI phone dispatcher I built for towing companies.
 
 I built it with Claude Code, Anthropic's coding tool. I decided what the site says and how it looks, Claude Code wrote the code with me, and I can explain every part of it.
@@ -11,6 +13,12 @@ I built it with Claude Code, Anthropic's coding tool. I decided what the site sa
 - All the motion is hand-written, with no animation library: canvas for the moving backgrounds, CSS and a little JavaScript for the rest.
 - If a visitor's device is set to "reduce motion", the animations turn off and every drawing shows its finished picture. The call player then shows the whole call as one still wave instead of scrolling it.
 - The call player loads the 0.8 MB recording only when someone presses play.
+
+## How it's hosted
+
+- Cloudflare Workers serves the files from its network. `www.brunostuger.com` forwards to `brunostuger.com`, and every visit uses https.
+- A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from, so the live site always matches this repo.
+- There's one small piece of server code, `worker.js`. Cloudflare's file hosting always sends whole files, but audio players ask for one piece at a time, and Safari on iPhones won't play audio without that. So requests for the call recording go through `worker.js`, which sends just the piece asked for.
 
 ## What's in here
 
@@ -24,6 +32,9 @@ I built it with Claude Code, Anthropic's coding tool. I decided what the site sa
 | `img/` | My photo, service logos and small icons |
 | `fonts/` | IBM Plex Sans and IBM Plex Mono |
 | `bruno-stuger-resume.pdf` | My resume |
+| `worker.js` | Sends the call recording in pieces, so it plays on iPhones and you can jump ahead |
+| `wrangler.jsonc` | Cloudflare settings: the site's name, its web addresses, and which requests go to `worker.js` |
+| `.assetsignore` | Files that stay off the live site, like this README and the Python tool |
 
 ## Run it on your computer
 
