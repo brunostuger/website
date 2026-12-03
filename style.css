@@ -446,7 +446,17 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .card-wide .specs { grid-area: specs; align-self: end; }
 
 /* Sections 4 to 7 share the same spacing and a thin line on top */
-.section { padding-block: 7rem; border-top: 1px solid var(--line); }
+.section { position: relative; padding-block: 7rem; border-top: 1px solid var(--line); }
+/* Faint moving backgrounds behind 02 and 03: top-right part only, fading out at the edges */
+.bg-fx {
+  position: absolute; top: 0; right: 0; z-index: 0;
+  width: min(60%, 52rem); height: 30rem; opacity: .45; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+          mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+.bg-fx[data-fx="routes"] { height: 17rem; opacity: .75; } /* a band above the customer boxes, which would cover it */
+.bg-fx[data-fx="lines"] { height: 24rem; opacity: .32; }  /* fainter, because the story text sits on top */
+.section > .wrap { position: relative; z-index: 1; }
 
 /* 4. With customers: four boxes with thin lines between them */
 .points {
@@ -710,6 +720,7 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .moves { padding-inline: .8rem; }
   .moves li { gap: .45rem; }
   .section { padding-block: 4.5rem; }
+  .bg-fx { width: 100%; }
   .point { padding: 1.5rem 1.25rem; gap: .9rem; }
   .point-text h3 { font-size: 1.0625rem; }
   .photo { width: 7.5rem; margin-top: 1.25rem; }

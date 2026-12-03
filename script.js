@@ -1,4 +1,4 @@
-// Version N: small scripts for the menu, the sound ripples at the top, the drawings, the call player
+// Version N: small scripts for the menu, the moving backgrounds, the drawings, the call player
 // and the gentle motion as you scroll.
 // Visitors who ask for less motion get still pictures.
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,19 +18,295 @@ nav.addEventListener("click", (e) => {
   }
 });
 
-// 2. Sound ripples at the top of the page: a floor of dots seen in perspective. Two
-// "voices" take turns, like the two people on a phone call: green and blue rings spread
-// across the floor in short bursts, like words. The mouse makes small ripples too.
-// It draws on a canvas behind the words, moves only while it's on screen, and shows one
-// still picture for visitors who ask for less motion.
-const GREEN = [69, 212, 131], BLUE = [96, 165, 250];
-const rand = (min, max) => min + Math.random() * (max - min);
+// 2. Moving backgrounds, each drawn on a canvas behind the words. Sound ripples fill the
+// top of the page. Faint signal routes sit behind 02 With customers and faint light lines
+// behind 03 About, in the top-right part only. Each moves only while it's on screen, and
+// visitors who ask for less motion see one still picture.
 
+// The colors from the name in the header: green, teal, blue, violet, plus a soft white.
+const LIGHT = { green: [69, 212, 131], teal: [45, 212, 191], blue: [96, 165, 250], violet: [167, 139, 250], white: [226, 250, 236] };
+const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
+const rand = (min, max) => min + Math.random() * (max - min);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+// A soft round glow, drawn once and reused, so each frame stays cheap.
+function glowDot(color, size = 64) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d"), r = size / 2;
+  const grad = g.createRadialGradient(r, r, 0, r, r, r);
+  grad.addColorStop(0, rgba(color, 1));
+  grad.addColorStop(0.2, rgba(color, 0.5));
+  grad.addColorStop(1, rgba(color, 0));
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+// Light lines (behind 03 About): panels of thin vertical lines that glow, brighten and
+// fade out, some sharp and close, some soft and far away, like light through blinds.
+function lightLines() {
+  const FAR = 0.35; // the far panels are drawn at a third of the size, then stretched, which blurs them
+  const far = document.createElement("canvas"), farCtx = far.getContext("2d");
+  let w = 0, h = 0, time = 0, panels = [];
+
+  // One line, bright in the middle and fading at both ends, made once per color.
+  const sprites = {};
+  for (const name in LIGHT) {
+    const c = document.createElement("canvas");
+    c.width = 1; c.height = 128;
+    const g = c.getContext("2d"), grad = g.createLinearGradient(0, 0, 0, 128);
+    grad.addColorStop(0, rgba(LIGHT[name], 0));
+    grad.addColorStop(0.35, rgba(LIGHT[name], 0.75));
+    grad.addColorStop(0.5, rgba(LIGHT[name], 1));
+    grad.addColorStop(0.65, rgba(LIGHT[name], 0.75));
+    grad.addColorStop(1, rgba(LIGHT[name], 0));
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 1, 128);
+    sprites[name] = c;
+  }
+
+  function newPanel() {
+    const near = Math.random() < 0.62;
+    const ph = rand(0.3, 0.9) * h;
+    return {
+      near, x: rand(-60, w), y: rand(-0.25 * h, 0.55 * h - ph / 2), w: rand(36, 150) * (near ? 1 : 1.6), h: ph,
+      pitch: near ? pick([3, 4, 4, 5, 6]) : pick([6, 8, 10]),
+      color: pick(["green", "green", "green", "teal", "teal", "blue", "white", "violet"]),
+      born: time, life: rand(6, 12), peak: rand(0.45, 1), drift: rand(-5, 5),
+      band: Math.random(), bandSpeed: rand(0.05, 0.14) * pick([1, -1]), seed: rand(0, 100),
+    };
+  }
+
+  return {
+    setup(width, height) {
+      w = width; h = height;
+      far.width = Math.ceil(w * FAR); far.height = Math.ceil(h * FAR);
+      panels = Array.from({ length: Math.round(10 + w / 60) }, () => {
+        const p = newPanel();
+        p.born = time - rand(0, p.life); // start at different ages, so they don't all fade in together
+        return p;
+      });
+    },
+    step(dt) {
+      time += dt;
+      panels.forEach((p, i) => { if (time - p.born > p.life) panels[i] = newPanel(); });
+    },
+    draw(ctx, pointer) {
+      farCtx.clearRect(0, 0, far.width, far.height);
+      ctx.globalCompositeOperation = "lighter"; // overlapping light adds up, like real light
+      farCtx.globalCompositeOperation = "lighter";
+      for (const p of panels) {
+        const age = (time - p.born) / p.life; // 0 when it appears, 1 when it's gone
+        const alpha = p.peak * Math.sin(Math.PI * age) * (0.75 + 0.25 * Math.sin(time * 0.8 + p.seed));
+        if (alpha < 0.01) continue;
+        const target = p.near ? ctx : farCtx, s = p.near ? 1 : FAR;
+        const nudge = pointer.on ? (0.5 - pointer.x / w) * (p.near ? 24 : 8) : 0; // near panels move more: depth
+        const left = p.x + p.drift * (time - p.born) + nudge;
+        const lineW = p.near ? 1.5 : 2.5;
+        // The brighter band that drifts up or down through the panel
+        const bandY = p.y + p.h * (((p.band + time * p.bandSpeed) % 1 + 1) % 1);
+        for (let x = left, i = 0; x < left + p.w; x += p.pitch, i++) {
+          const across = Math.sin(Math.PI * (x - left) / p.w); // middle lines brighter than the edges
+          const flicker = 0.55 + 0.45 * Math.sin(p.seed + i * 1.7 + time * 0.6);
+          let a = alpha * across * flicker;
+          if (pointer.on) a *= 1 + 1.4 * Math.max(0, 1 - Math.abs(x - pointer.x) / 140);
+          target.globalAlpha = Math.min(a, 1);
+          target.drawImage(sprites[p.color], x * s, p.y * s, lineW * s, p.h * s);
+          if (p.near) {
+            target.globalAlpha = Math.min(a * 0.9, 1);
+            target.drawImage(sprites.white, x * s, (bandY - p.h * 0.15) * s, lineW * s, p.h * 0.3 * s);
+          }
+        }
+      }
+      farCtx.globalAlpha = 1;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(far, 0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+    },
+  };
+}
+
+// Signal routes (behind 02 With customers): a dim grid of dots with routes on it. Blue
+// pulses (calls coming in) run along the routes into one hub (the app), and green pulses
+// (the work it sends out) leave it on the other side. Like a call going through one of
+// Bruno's systems.
+function signalRoutes() {
+  const glow = { blue: glowDot(LIGHT.blue), teal: glowDot(LIGHT.teal), green: glowDot(LIGHT.green) };
+  const layer = document.createElement("canvas"), layerCtx = layer.getContext("2d");
+  let w = 0, h = 0, G = 28, time = 0, wait = 0, hub = null;
+  let inbound = [], outbound = [], pulses = [], nodes = [], later = [];
+
+  // A route is a list of corner points. Measuring it lets a pulse know where it is.
+  function route(points) {
+    const at = [0];
+    for (let i = 1; i < points.length; i++) {
+      at.push(at[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+    }
+    return { points, at, length: at[at.length - 1] };
+  }
+  // The spot that is "s" pixels along a route.
+  function spot(r, s) {
+    s = Math.min(Math.max(s, 0), r.length);
+    let i = 1;
+    while (i < r.at.length - 1 && r.at[i] < s) i++;
+    const [x1, y1] = r.points[i - 1], [x2, y2] = r.points[i];
+    const k = (s - r.at[i - 1]) / (r.at[i] - r.at[i - 1] || 1);
+    return [x1 + (x2 - x1) * k, y1 + (y2 - y1) * k];
+  }
+  const snap = (v) => Math.round(v / G) * G;
+
+  function build() {
+    const small = w < 640;
+    G = small ? 22 : 28;
+    hub = { x: snap(w * (small ? 0.74 : 0.7)), y: snap(h * (small ? 0.24 : 0.34)), r: G * 1.2 };
+    // Rows for the routes to start and end on, shuffled so they don't bunch up
+    const rows = [];
+    for (let y = snap(h * 0.06); y < h * 0.62; y += G) rows.push(y);
+    rows.sort(() => Math.random() - 0.5);
+    const ports = [hub.y - G, hub.y, hub.y + G];
+
+    inbound = []; outbound = []; nodes = [];
+    const ins = small ? 4 : 7, outs = small ? 3 : 5;
+    for (let i = 0; i < ins; i++) {
+      // Left edge, straight, a 45° turn toward the hub, straight into the hub
+      const y0 = rows[i % rows.length], port = ports[i % 3], dy = Math.abs(port - y0);
+      const turn = Math.min(snap(rand(0.1, 0.45) * hub.x), hub.x - hub.r - dy - G);
+      const r = route([[Math.min(-G, turn), y0], [turn, y0], [turn + dy, port], [hub.x - hub.r, port]]);
+      inbound.push(r);
+      if (turn > G && Math.random() < 0.6) nodes.push({ route: r, s: r.at[1], flash: 0 });
+    }
+    for (let i = 0; i < outs; i++) {
+      // Out of the hub, straight, a 45° turn, then off the right edge
+      const y1 = rows[(i + ins) % rows.length], port = ports[i % 3], dy = Math.abs(y1 - port);
+      const turn = hub.x + hub.r + snap(rand(1, 3) * G);
+      const r = route([[hub.x + hub.r, port], [turn, port], [turn + dy, y1], [w + G * 2, y1]]);
+      outbound.push(r);
+      if (turn + dy < w - G && Math.random() < 0.7) nodes.push({ route: r, s: r.at[2], flash: 0 });
+    }
+
+    // Everything that never moves is drawn once, here, onto its own layer.
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    layer.width = Math.round(w * dpr); layer.height = Math.round(h * dpr);
+    layerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layerCtx.clearRect(0, 0, w, h);
+    layerCtx.fillStyle = "rgba(139,145,154,.16)";
+    for (let x = G / 2; x < w; x += G) for (let y = G / 2; y < h; y += G) layerCtx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+    layerCtx.lineWidth = 1;
+    layerCtx.strokeStyle = "rgba(139,145,154,.13)";
+    for (const r of [...inbound, ...outbound]) {
+      layerCtx.beginPath();
+      r.points.forEach(([x, y], i) => (i ? layerCtx.lineTo(x, y) : layerCtx.moveTo(x, y)));
+      layerCtx.stroke();
+    }
+  }
+
+  function send(r, color, speed) { pulses.push({ route: r, s: 0, speed, color }); }
+
+  function box(ctx, x, y, size, stroke, fill) {
+    ctx.beginPath();
+    ctx.roundRect(x - size / 2, y - size / 2, size, size, size * 0.28);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = stroke; ctx.stroke();
+  }
+
+  return {
+    setup(width, height) {
+      w = width; h = height;
+      pulses = []; later = [];
+      build();
+    },
+    step(dt) {
+      time += dt;
+      wait -= dt;
+      if (wait <= 0) { // a new call comes in every half second or so
+        send(pick(inbound), Math.random() < 0.7 ? "blue" : "teal", rand(150, 240));
+        wait = rand(0.45, 1.1);
+      }
+      for (const p of pulses) {
+        const before = p.s;
+        p.s += p.speed * dt;
+        for (const n of nodes) if (n.route === p.route && before < n.s && p.s >= n.s) n.flash = 1;
+        if (!p.arrived && p.s >= p.route.length && inbound.includes(p.route)) {
+          p.arrived = true;
+          hub.flash = 1; // the app got the call: a moment later it sends work out
+          const count = Math.random() < 0.65 ? 1 : 2;
+          for (let i = 0; i < count; i++) later.push({ at: time + 0.25 + i * 0.18 });
+        }
+      }
+      pulses = pulses.filter((p) => p.s < p.route.length + 90);
+      for (const l of later) if (l.at <= time) send(pick(outbound), "green", rand(170, 260));
+      later = later.filter((l) => l.at > time);
+      for (const n of nodes) n.flash *= Math.exp(-dt * 2.5);
+      hub.flash = (hub.flash || 0) * Math.exp(-dt * 2);
+    },
+    draw(ctx, pointer) {
+      ctx.drawImage(layer, 0, 0, w, h);
+      // Dots near the mouse light up a little
+      if (pointer.on) {
+        for (let x = G / 2; x < w; x += G) for (let y = G / 2; y < h; y += G) {
+          const d = Math.hypot(x - pointer.x, y - pointer.y);
+          if (d > 150) continue;
+          ctx.fillStyle = rgba(LIGHT.green, 0.55 * (1 - d / 150));
+          ctx.fillRect(x - 0.9, y - 0.9, 1.8, 1.8);
+        }
+      }
+      // Each pulse: a fading tail along the route, then a glowing head
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = "round";
+      for (const p of pulses) {
+        const tail = 110, parts = 14;
+        let [px, py] = spot(p.route, p.s - tail);
+        for (let k = 1; k <= parts; k++) {
+          const [x, y] = spot(p.route, p.s - tail + (tail * k) / parts);
+          ctx.strokeStyle = rgba(LIGHT[p.color], 0.85 * (k / parts) ** 2);
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+          px = x; py = y;
+        }
+        if (p.s <= p.route.length) {
+          const [x, y] = spot(p.route, p.s);
+          ctx.globalCompositeOperation = "lighter";
+          ctx.drawImage(glow[p.color], x - 15, y - 15, 30, 30);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = rgba(LIGHT.white, 0.95);
+          ctx.fillRect(x - 1.25, y - 1.25, 2.5, 2.5);
+        }
+      }
+      // Small stops along the routes, which flash when a pulse goes through
+      ctx.lineWidth = 1;
+      for (const n of nodes) {
+        const [x, y] = spot(n.route, n.s);
+        if (n.flash > 0.05) {
+          ctx.globalAlpha = n.flash * 0.7;
+          ctx.globalCompositeOperation = "lighter";
+          ctx.drawImage(glow.green, x - 18, y - 18, 36, 36);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = 1;
+        }
+        box(ctx, x, y, 9, rgba(LIGHT.green, 0.3 + n.flash * 0.6), "#0c0e10");
+      }
+      // The hub: a rounded square that breathes, and flashes when a call arrives
+      const breathe = 0.5 + 0.5 * Math.sin(time * 1.6);
+      ctx.globalAlpha = 0.25 + 0.15 * breathe + hub.flash * 0.6;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.drawImage(glow.green, hub.x - hub.r * 2.4, hub.y - hub.r * 2.4, hub.r * 4.8, hub.r * 4.8);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      box(ctx, hub.x, hub.y, hub.r * 2, rgba(LIGHT.green, 0.55 + hub.flash * 0.45), "#0c0e10");
+      ctx.fillStyle = rgba(LIGHT.green, 0.6 + hub.flash * 0.4);
+      for (let i = -1; i <= 1; i++) ctx.fillRect(hub.x - hub.r * 0.45, hub.y + i * hub.r * 0.36 - 0.75, hub.r * 0.9, 1.5);
+    },
+  };
+}
+
+// Sound ripples (top of the page): a floor of dots seen in perspective. Two "voices" take
+// turns, like the two people on a phone call: green and blue rings spread across the
+// floor in short bursts, like words. The mouse makes small ripples too.
 function ripples() {
   const NEAR = 1.2, FAR = 9, SPAN = 32; // how far the floor reaches: near, far, and to each side
   const SPEED = 1.35; // how fast the rings spread (floor units per second)
   // The two voices: where they stand on the floor and their color
-  const voices = [{ x: -2.4, z: 3.2, color: GREEN }, { x: 2.8, z: 4.4, color: BLUE }];
+  const voices = [{ x: -2.4, z: 3.2, color: LIGHT.green }, { x: 2.8, z: 4.4, color: LIGHT.blue }];
   let w = 0, h = 0, horizon = 0, lift = 0, focal = 0, time = 0;
   let dots = [], rings = [], burst = [], wait = 0, turn = 0, last = { x: -999, y: -999, t: 0 };
 
@@ -125,7 +401,7 @@ function ripples() {
       }
       ctx.globalCompositeOperation = "lighter";
       for (const key in groups) {
-        const color = key === "1" ? BLUE : GREEN;
+        const color = key === "1" ? LIGHT.blue : LIGHT.green;
         groups[key].forEach((list, level) => {
           if (!list.length) return;
           const a = 0.1 + (level / LEVELS) * 0.9;
@@ -140,12 +416,11 @@ function ripples() {
   };
 }
 
-// Runs the ripples on the canvas: sizes it, moves it on every screen refresh, and
+// Runs one picture on its canvas: sizes it, moves it on every screen refresh, and
 // pauses it when it's off screen or the tab is hidden.
-function heroEffect(canvas) {
+function movingBackground(canvas, picture) {
   const ctx = canvas.getContext("2d");
-  const hero = canvas.closest(".hero");
-  const picture = ripples();
+  const section = canvas.closest("section");
   const pointer = { x: 0, y: 0, on: false };
   let width = 0, height = 0, last = 0, running = false, visible = true;
 
@@ -156,12 +431,12 @@ function heroEffect(canvas) {
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     picture.setup(width, height);
-    for (let i = 0; i < 150; i++) picture.step(1 / 30); // run 5 seconds ahead, so it starts mid-conversation
+    for (let i = 0; i < 150; i++) picture.step(1 / 30); // run 5 seconds ahead, so it starts full
     paint();
   }
   function paint() {
     ctx.clearRect(0, 0, width, height);
-    picture.draw(ctx);
+    picture.draw(ctx, pointer);
   }
   function frame(now) {
     if (!running) return;
@@ -175,12 +450,12 @@ function heroEffect(canvas) {
   function stop() { running = false; }
 
   // Where the mouse is over the canvas (computers only)
-  hero.addEventListener("pointermove", (e) => {
+  section.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const box = canvas.getBoundingClientRect();
     pointer.x = e.clientX - box.left; pointer.y = e.clientY - box.top; pointer.on = true;
   });
-  hero.addEventListener("pointerleave", () => (pointer.on = false));
+  section.addEventListener("pointerleave", () => (pointer.on = false));
 
   resize();
   window.addEventListener("resize", resize);
@@ -191,7 +466,9 @@ function heroEffect(canvas) {
   }).observe(canvas);
   document.addEventListener("visibilitychange", () => (visible && !document.hidden ? play() : stop()));
 }
-document.querySelectorAll(".hero-fx").forEach(heroEffect);
+// Each canvas names its picture in data-fx.
+const PICTURES = { ripples, routes: signalRoutes, lines: lightLines };
+document.querySelectorAll("canvas[data-fx]").forEach((canvas) => movingBackground(canvas, PICTURES[canvas.dataset.fx]()));
 
 // 3. Drawings: steps light up one by one, hold, then start again.
 function sequence(figure) {
@@ -545,8 +822,9 @@ function scrollMotion() {
   items.forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
 
   // Money and percent results ("$800", "+7%") count up from 0 the first time they show.
-  // The others stay still: "300 → 30" got longer while counting and made phones jump,
-  // and "2X" counting 0, 1, 2 looks odd. Screen readers get the finished sentence right away.
+  // Results with an arrow ("300 → 30") stay still: the arrow already shows the change,
+  // and counting made the line longer, so phones wrapped it and the page jumped.
+  // Screen readers get the finished sentence right away.
   const counted = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -563,7 +841,7 @@ function scrollMotion() {
   document.querySelectorAll(".result-big").forEach((p) => {
     const sentence = p.textContent;
     const parts = sentence.split(/(\d+)/); // the numbers end up in the odd places
-    if (parts.length < 2 || !/[$%]/.test(sentence)) return;
+    if (parts.length < 2 || !/[$%]/.test(sentence) || sentence.includes("→")) return;
     const from = parts.map((part, i) => (i % 2 ? 0 : part)); // numbers start at 0, words stay
     const said = document.createElement("span");
     said.className = "sr-only";
