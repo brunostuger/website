@@ -13,9 +13,13 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Floating header: a rounded bar that stays at the top while you scroll -->
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="name" href="#top">Bruno Stuger</a>
+    <div class="header-row">
+      <a class="name" href="#top">
+        <span class="name-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="name-text">Bruno Stuger</span>
+      </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -34,47 +38,74 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <canvas class="wave" aria-hidden="true"></canvas>
       <div class="wrap hero-body">
-        <p class="label"><span class="tick" aria-hidden="true"></span>Solutions engineer · Mexico City</p>
+        <p class="role">
+          <span class="role-dot" aria-hidden="true"></span>
+          <span class="role-title">Solutions Engineer</span>
+          <span class="role-sep" aria-hidden="true"></span>
+          <span class="role-place">
+            <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            <span class="sr-only">in </span>Mexico City
+          </span>
+        </p>
         <h1 id="hero-title" class="hero-title">
           <span class="hi">I run the demo.</span>
           <span class="lo">Then I build what we sold.</span>
         </h1>
         <p class="hero-text">Consultative selling and live demos since 2020. About 4 years building AI phone agents, API integrations and automations for small businesses. Bilingual in English and Spanish. Working remotely with US companies since 2022.</p>
         <div class="buttons">
-          <!-- Points to the Resume section until the PDF exists (Task 6) -->
-          <a class="btn btn-fill" href="#resume">Download resume</a>
+          <a class="btn btn-fill" href="bruno-stuger-resume.pdf" download>Download resume</a>
           <a class="btn btn-line" href="#at-work">See my work</a>
         </div>
         <ul class="small-links">
+          <li><a href="tel:+17252635931">Call me</a></li>
+          <li><a href="mailto:bruno_stuger@hotmail.com">Email</a></li>
           <li><a href="https://github.com/brunostuger">GitHub</a></li>
           <!-- LinkedIn link goes here once the profile is ready (see the LinkedIn task in docs/PLAN.md) -->
-          <li><a href="mailto:bruno_stuger@hotmail.com">Email</a></li>
         </ul>
-        <p class="open-to">Open to Solutions Engineer, Implementation, Forward Deployed Engineer and Technical Account Manager roles.</p>
+
+        <!-- The roles Bruno wants, in their own row -->
+        <div class="open-to">
+          <p class="open-to-label" id="open-to-label">Open to</p>
+          <ul class="role-chips" aria-labelledby="open-to-label">
+            <li>Solutions Engineer</li>
+            <li>Implementation Engineer</li>
+            <li>Forward Deployed Engineer</li>
+            <li>Technical Account Manager</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Numbers strip -->
-    <section class="numbers" aria-label="Numbers">
+    <!-- 2. Four pillars: what I do, in the order a customer meets it -->
+    <section class="pillars" aria-labelledby="pillars-title">
       <div class="wrap">
-        <dl class="stats">
-          <div class="stat">
-            <dt>18</dt>
-            <dd>clients I'm the technical contact for</dd>
-          </div>
-          <div class="stat">
-            <dt><span aria-hidden="true">~</span><span class="sr-only">about </span>50</dt>
-            <dd>automations moved from Zapier, n8n and Integrately to Cloudflare Workers</dd>
-          </div>
-          <div class="stat">
-            <dt>30<span class="unit"> min</span> <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> 3<span class="unit"> min</span></dt>
-            <dd>of a person's time per towing company, with my Towbook revenue script</dd>
-          </div>
-          <div class="stat">
-            <dt>12% <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> 20%</dt>
-            <dd>team close rate while I trained and led the sales team at Sunforce</dd>
-          </div>
-        </dl>
+        <h2 id="pillars-title" class="sr-only">What I do</h2>
+        <ol class="pillar-list">
+          <li class="pillar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8.5 9.2a2.2 2.2 0 1 1 3 2c-.6.3-1 .8-1 1.4"/></svg>
+            <p class="pillar-step">Before the sale</p>
+            <h3>Discovery and consultative selling</h3>
+            <p>Discovery calls and NEPQ questions that find the real problem before I pitch anything.</p>
+          </li>
+          <li class="pillar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10.5 8v4l3.5-2z"/><path d="M8 20h8M12 16v4"/></svg>
+            <p class="pillar-step">To win the deal</p>
+            <h3>Demos and proofs of concept</h3>
+            <p>Live demos and quick builds that show the fix working with the customer's own tools.</p>
+          </li>
+          <li class="pillar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4.5a3 3 0 0 1 3 3V14"/><path d="M14 17.5H9.5a3 3 0 0 1-3-3V10"/></svg>
+            <p class="pillar-step">The build</p>
+            <h3>Integrations and architecture</h3>
+            <p>REST APIs, webhooks, CRMs, voice AI and Cloudflare Workers, connected into one system.</p>
+          </li>
+          <li class="pillar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19c0 1.5-1.8 2.5-5 2.5"/></svg>
+            <p class="pillar-step">After launch</p>
+            <h3>Onboarding and technical support</h3>
+            <p>Launch plans with dates. Then I stay on as the technical contact and fix issues from the logs.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -88,7 +119,7 @@
           </div>
           <div class="two-tone">
             <h2 id="at-work-title">Systems I built that small businesses run on.</h2>
-            <p>These run for SOLARI's clients. The code belongs to the business, so it stays private. Ask me and I'll walk you through how any of them works.</p>
+            <p>Most of these run for the clients I look after. The code belongs to the businesses, so it stays private. Ask me and I'll walk you through how any of them works.</p>
           </div>
         </div>
 
@@ -303,29 +334,54 @@
           <li class="point">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10.5 8v4l3.5-2z"/><path d="M8 20h8M12 16v4"/></svg>
             <div class="point-text">
-              <h3>Live demos.</h3>
-              <p>About <b>3 live screen-share demos a day</b> at Sunforce, on solar systems around $25K. At SOLARI I built live 3D Aurora Solar closing demos. The close rate went up <b>10 points</b>, and my own close rate was <b>26%</b>.</p>
+              <h3>Proofs of concept and live demos</h3>
+              <ul class="bullets">
+                <li>Live demos of my AI phone dispatcher, showing how it connects to the towing company's own dispatch software, Towbook.</li>
+                <li>Proofs of concept, like connecting a client's CRM to automations, so they see exactly how it makes their work easier.</li>
+                <li>Live demos of the marketing processes and automations I set up for clients.</li>
+                <li>Video demos to sell and onboard clients.</li>
+                <li>Live 3D Aurora Solar closing demos: close rate up <b>10 points</b>, my own close rate <b>26%</b>.</li>
+                <li>About <b>3 live screen-share demos a day</b>, on solar systems around $25K.</li>
+              </ul>
             </div>
           </li>
           <li class="point">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14.3c2.6.1 4.2 2 4.2 4.7"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H11l-4.5 3.5v-3.5H4z"/><path d="M10 9a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2"/><path d="M12 13.6v.01"/></svg>
             <div class="point-text">
-              <h3>Training teams.</h3>
-              <p>Trained and led 10 setters and 5 closers at Sunforce. Setter success went from <b>8% to 15%</b>, and close rates from <b>12% to 20%</b>. At SOLARI I helped hire and train 9 setters and 3 closers.</p>
-            </div>
-          </li>
-          <li class="point">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16.5h5"/></svg>
-            <div class="point-text">
-              <h3>Writing the process.</h3>
-              <p>Wrote the SOPs and the two-call structure for a remote sales process at Elevation Solar. Other reps adopted it.</p>
+              <h3>NEPQ consultative selling</h3>
+              <ul class="bullets">
+                <li>Selling since 2020: door to door first, then remote with live demos.</li>
+                <li>Completed NEPQ training and wrote NEPQ sales scripts.</li>
+                <li>NEPQ means selling with questions. The buyer names the problem and the reasons to fix it in their own words.</li>
+                <li>Trained and led 10 setters and 5 closers. Setter success went from <b>8% to 15%</b>, close rates from <b>12% to 20%</b>.</li>
+                <li>Later helped hire and train 9 setters and 3 closers.</li>
+                <li>A 10%-off show-up offer lifted show-ups from about <b>3 in 10 to 8 in 10</b>.</li>
+              </ul>
             </div>
           </li>
           <li class="point">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6 4.5 12 2.5-6h5.5"/></svg>
             <div class="point-text">
-              <h3>Staying on after launch.</h3>
-              <p>Technical contact and escalation point for <b>18 clients</b>. One towing client said he was losing calls. I traced them through the system logs to a setting he had changed, calmed things down, offered a free month and kept the account.</p>
+              <h3>Technical point of contact</h3>
+              <ul class="bullets">
+                <li>Technical contact and escalation point for <b>18 clients</b>.</li>
+                <li>Onboarded each client and owned the design of their system.</li>
+                <li>I watch the logs, and I find and fix issues from them.</li>
+                <li>A towing client said he was losing calls. I traced them through the logs to a setting he had changed, calmed things down, offered a free month and kept the account.</li>
+                <li>My job after launch: keep things working and keep clients happy.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8.5 15l2 2 4-4"/></svg>
+            <div class="point-text">
+              <h3>Discovery and scoping</h3>
+              <ul class="bullets">
+                <li>Discovery calls to find the real problem before I propose anything.</li>
+                <li>Scoping and launch plans with dates, so the client knows what they get and when.</li>
+                <li>Wrote the SOPs and the two-call structure for a remote sales process that had none. Other reps adopted it.</li>
+                <li>Turned static SOPs into guided AI workflows.</li>
+              </ul>
             </div>
           </li>
         </ul>
@@ -346,8 +402,7 @@
             <h2 id="about-title" class="about-title">Hi, I'm Bruno.</h2>
             <div class="story">
               <p>I started in a call center, helping airline passengers in English and Spanish. Then I sold solar: door to door in Las Vegas first, then remotely with live screen-share demos. Selling taught me to ask good questions and to show instead of tell.</p>
-              <p>In 2023 I helped start SOLARI. The company needed a CRM, a website, a database and automations, and I set them all up. That's when building became part of my job. Today I sell and onboard clients, design their systems and stay on as their technical contact after launch.</p>
-              <p>I studied music production and audio engineering in Mexico City.</p>
+              <p>In 2023 I helped start a solar sales company. It needed a CRM, a website, a database and automations, and I set them all up. That's when building became part of my job. In 2025 the company became a marketing and AI agency. Today I sell and onboard clients, design their systems and stay on as their technical contact after launch.</p>
             </div>
 
             <h3 class="sub-label">Skills</h3>
@@ -357,24 +412,32 @@
                 <dd><ul class="tags"><li>ElevenLabs</li><li>Retell AI</li><li>Twilio</li></ul></dd>
               </div>
               <div class="row">
+                <dt>AI</dt>
+                <dd><ul class="tags"><li>OpenAI API</li><li>Claude Code</li><li>MCP</li><li>Prompt engineering</li></ul></dd>
+              </div>
+              <div class="row">
                 <dt>Code</dt>
-                <dd><ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>PostgreSQL</li><li>SQLite / D1</li><li>Git and GitHub</li></ul></dd>
+                <dd><ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Git and GitHub</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>Databases</dt>
+                <dd><ul class="tags"><li>PostgreSQL</li><li>SQLite / D1</li><li>Supabase</li><li>Neon</li><li>MongoDB</li></ul></dd>
               </div>
               <div class="row">
                 <dt>APIs and CRMs</dt>
-                <dd><ul class="tags"><li>REST APIs</li><li>Webhooks</li><li>Salesforce</li><li>HubSpot</li></ul></dd>
+                <dd><ul class="tags"><li>REST APIs</li><li>Webhooks</li><li>API design and docs</li><li>Payment processors</li><li>Salesforce</li><li>HubSpot</li><li>Pipedrive</li></ul></dd>
               </div>
               <div class="row">
                 <dt>Cloud</dt>
-                <dd><ul class="tags"><li>Cloudflare Workers</li><li>AWS Lambda</li><li>AWS S3</li><li>Supabase</li></ul></dd>
+                <dd><ul class="tags"><li>Cloudflare Workers</li><li>AWS Lambda</li><li>AWS S3</li><li>Vercel</li><li>Docker</li></ul></dd>
               </div>
               <div class="row">
                 <dt>Automation</dt>
-                <dd><ul class="tags"><li>n8n</li><li>Zapier</li><li>Puppeteer</li></ul></dd>
+                <dd><ul class="tags"><li>UiPath</li><li>n8n</li><li>Zapier</li><li>Puppeteer</li><li>Slack API and bots</li><li>Process automation</li></ul></dd>
               </div>
               <div class="row">
-                <dt>AI tools</dt>
-                <dd><ul class="tags"><li>OpenAI API</li><li>Claude Code</li><li>MCP</li></ul></dd>
+                <dt>Sales and marketing</dt>
+                <dd><ul class="tags"><li>Consultative B2B selling</li><li>Marketing strategy</li><li>Google Ads</li><li>Meta Ads</li><li>Yelp Ads</li><li>SEO</li></ul></dd>
               </div>
             </dl>
 
@@ -409,9 +472,12 @@
 
             <div class="file">
               <div class="page" aria-hidden="true"><b></b><i></i><i></i><i></i><b></b><i></i><i></i><i></i></div>
-              <p class="file-name">bruno-stuger-resume.pdf<span class="muted">1 page</span></p>
-              <!-- The PDF itself gets made in Task 6 -->
-              <a class="btn btn-fill" href="bruno-stuger-resume.pdf" download>Download resume (PDF)</a>
+              <p class="file-name">bruno-stuger-resume.pdf<span class="muted">1 page · PDF · 72 KB</span></p>
+              <div class="file-buttons">
+                <!-- On computers "View" opens a popup reader (script.js). Phones open the PDF in a new tab. -->
+                <a class="btn btn-line" href="bruno-stuger-resume.pdf" target="_blank" rel="noopener" data-view-pdf>View<span class="sr-only"> resume</span></a>
+                <a class="btn btn-fill" href="bruno-stuger-resume.pdf" download>Download<span class="sr-only"> resume (PDF)</span></a>
+              </div>
             </div>
           </div>
         </div>
@@ -428,30 +494,47 @@
           </div>
           <div>
             <h2 id="contact-title" class="contact-title">Let's talk.</h2>
-            <p class="contact-text">Email is the best way to reach me. I reply in English or Spanish.</p>
+            <p class="contact-text">Phone is the best way to reach me, but use whatever you prefer. I reply in English or Spanish.</p>
 
             <dl class="contact-list">
               <div>
-                <dt>Email</dt>
+                <dt><svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="line" d="M6.6 3.5h2.6l1.5 4.3-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.3 1.5v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg><span class="c-label">Phone</span></dt>
+                <dd><a href="tel:+17252635931">+1 (725) 263-5931</a></dd>
+              </div>
+              <div>
+                <dt><svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="line" x="3" y="5" width="18" height="14" rx="2"/><path class="line" d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="c-label">Email</span></dt>
                 <dd><a href="mailto:bruno_stuger@hotmail.com">bruno_stuger@hotmail.com</a></dd>
               </div>
               <div>
-                <dt>GitHub</dt>
+                <!-- GitHub mark from Simple Icons (CC0) -->
+                <dt><svg class="c-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="c-label">GitHub</span></dt>
                 <dd><a href="https://github.com/brunostuger">github.com/brunostuger</a></dd>
               </div>
               <!-- LinkedIn row goes here once the profile is ready (see the LinkedIn task in docs/PLAN.md) -->
             </dl>
 
             <div class="buttons">
-              <a class="btn btn-fill" href="mailto:bruno_stuger@hotmail.com">Email me</a>
-              <!-- Becomes the LinkedIn button once the profile is ready -->
-              <a class="btn btn-line" href="https://github.com/brunostuger">GitHub</a>
+              <a class="btn btn-fill" href="tel:+17252635931">Call me</a>
+              <a class="btn btn-line" href="mailto:bruno_stuger@hotmail.com">Email me</a>
             </div>
           </div>
         </div>
       </div>
-      <canvas class="wave wave-small" aria-hidden="true"></canvas>
     </section>
+
+    <!-- Popup reader for the resume (computers only). The PDF loads only when it opens. -->
+    <dialog class="pdf-dialog" id="resume-viewer" aria-labelledby="resume-viewer-title">
+      <div class="pdf-box">
+        <div class="pdf-bar">
+          <p id="resume-viewer-title">Resume · bruno-stuger-resume.pdf</p>
+          <div class="pdf-actions">
+            <a class="btn btn-fill btn-small" href="bruno-stuger-resume.pdf" download>Download</a>
+            <button class="btn btn-line btn-small" type="button" data-close>Close</button>
+          </div>
+        </div>
+        <iframe class="pdf-frame" title="Bruno Stuger's resume"></iframe>
+      </div>
+    </dialog>
   </main>
 
   <!-- 8. Footer -->

@@ -90,7 +90,7 @@ function voiceWave(canvas) {
     visible && !document.hidden ? play() : stop();
   });
 }
-// One wave at the top, a smaller one at the bottom in Contact.
+// The wave at the top of the page.
 document.querySelectorAll(".wave").forEach(voiceWave);
 
 // 3. Drawings: steps light up one by one, hold, then start again.
@@ -143,3 +143,23 @@ function sequence(figure) {
   }, { threshold: 0.4 }).observe(figure);
 }
 document.querySelectorAll("[data-sequence]").forEach(sequence);
+
+// 4. Resume reader: on a computer, "View" opens the PDF in a popup on this page.
+// On phones the link opens the PDF in a new tab instead, because phone browsers
+// show PDFs inside popups poorly.
+const viewer = document.getElementById("resume-viewer");
+const frame = viewer.querySelector("iframe");
+const computer = window.matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)");
+
+document.querySelectorAll("[data-view-pdf]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (!computer.matches || typeof viewer.showModal !== "function") return;
+    e.preventDefault();
+    // Load the PDF only the first time. "navpanes=0" hides the page-list sidebar (it's one page).
+    if (!frame.src) frame.src = link.getAttribute("href") + "#navpanes=0";
+    viewer.showModal();
+  });
+});
+viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+// A click on the dark area around the popup closes it too. (Esc works on its own.)
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
