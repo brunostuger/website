@@ -595,19 +595,19 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 }
 .motion .in .icon > *, .motion .in .c-icon .line { stroke-dashoffset: 0; }
 
-/* Pillars: a green line runs along the top like a route, and each stop lights up
-   (and its pillar appears) as the line reaches it */
+/* Pillars: a green line runs along the top like a route. It fills from left to right
+   as you scroll (script.js sets --fill on each pillar, from 0 to 1), and each stop
+   lights up when the line reaches it. On phones each pillar fills its own line. */
 .pillar-list { position: relative; }
-.motion .pillar-list::before {
+.motion .pillar::after {
   content: ""; position: absolute; top: -1px; left: 0; right: 0; z-index: 1; height: 1px;
-  background: linear-gradient(90deg, var(--green), rgb(69 212 131 / .3));
-  transform: scaleX(0); transform-origin: left; transition: transform 1.6s linear .2s;
+  background: var(--green);
+  transform: scaleX(var(--fill, 0)); transform-origin: left;
 }
-.motion .pillar-list.in::before { transform: scaleX(1); }
-.motion .pillar { --d: calc(.2s + var(--n) * .4s); }
+.motion .pillar { --d: calc(.1s + var(--n) * .12s); }
 .pillar::before { z-index: 2; }
-.motion .pillar::before { transition: background-color .3s, box-shadow .3s; transition-delay: var(--d); }
-.motion .pillar-list.in .pillar::before { background: var(--green); box-shadow: 0 0 0 4px rgb(69 212 131 / .16); }
+.motion .pillar::before { transition: background-color .3s, box-shadow .3s; }
+.motion .pillar.lit::before { background: var(--green); box-shadow: 0 0 0 4px rgb(69 212 131 / .16); }
 
 /* The big outlined section numbers: a band of green light sweeps through them once */
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }

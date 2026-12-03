@@ -790,7 +790,7 @@ function callPlayer(box) {
 document.querySelectorAll(".call").forEach(callPlayer);
 
 // 6. Gentle motion as you scroll. Things fade in once when they come into view, line
-// icons draw themselves, the pillars light up like stops on a route, and the result
+// icons draw themselves, a line fills across the pillars like a route, and the result
 // numbers count up. Visitors who ask for less motion (and anyone without JavaScript)
 // see everything right away. The "motion" class is set by a tiny script in index.html.
 function scrollMotion() {
@@ -820,6 +820,39 @@ function scrollMotion() {
     });
   }, { rootMargin: "0px 0px -8% 0px" });
   items.forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
+
+  // The green line over the pillars fills from left to right as you scroll, and each
+  // stop lights up when the line reaches it. Pillars side by side share one line, so
+  // on phones, where they stack, each pillar fills its own. The line starts filling
+  // when it's 90% of the way down the screen and is full at 40%.
+  const pillarSection = document.querySelector(".pillars");
+  const pillars = [...document.querySelectorAll(".pillar")];
+  let fillQueued = false;
+  function fillRoute() {
+    fillQueued = false;
+    const start = innerHeight * 0.9, end = innerHeight * 0.4;
+    const sectionTop = pillarSection.getBoundingClientRect().top;
+    const rows = new Map(); // pillars at the same height are one row
+    pillars.forEach((el) => {
+      const top = sectionTop + el.offsetTop; // offsetTop ignores the fade-in slide
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push(el);
+    });
+    rows.forEach((row, top) => {
+      const done = Math.min(Math.max((start - top) / (start - end), 0), 1);
+      row.forEach((el, i) => {
+        const fill = Math.min(Math.max(done * row.length - i, 0), 1); // this pillar's part
+        el.style.setProperty("--fill", fill);
+        el.classList.toggle("lit", fill > 0);
+      });
+    });
+  }
+  const queueFill = () => { if (!fillQueued) { fillQueued = true; requestAnimationFrame(fillRoute); } };
+  if (pillarSection) {
+    addEventListener("scroll", queueFill, { passive: true });
+    addEventListener("resize", queueFill);
+    fillRoute();
+  }
 
   // Money and percent results ("$800", "+7%") count up from 0 the first time they show.
   // Results with an arrow ("300 → 30") stay still: the arrow already shows the change,
