@@ -4,7 +4,7 @@ Live at **[brunostuger.com](https://brunostuger.com)**.
 
 This is the code for my portfolio site. I'm a solutions engineer in Mexico City. I sell with live demos and build AI phone agents, API integrations and automations. The site shows that work, with drawings that play each workflow step by step and a real test call to the AI phone dispatcher I built for towing companies.
 
-I built it with Claude Code, Anthropic's coding tool. I decided what the site says and how it looks, Claude Code wrote the code with me, and I can explain every part of it.
+I built it with the help of Claude Code, Anthropic's coding tool. I decided what the site says and how it looks, Claude Code helped write the code, and I can explain every part of it.
 
 ## How it's built
 
