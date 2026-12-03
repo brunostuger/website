@@ -25,6 +25,7 @@ I built it with Claude Code, Anthropic's coding tool. I decided what the site sa
 | File or folder | What it does |
 | --- | --- |
 | `index.html` | All the words and the page structure |
+| `404.html` | The page anyone sees if they type an address that isn't on the site |
 | `style.css` | Colors, layout and motion |
 | `script.js` | The step-by-step drawings, the call player, the moving backgrounds and the scroll motion |
 | `audio/` | A test call to my AI phone dispatcher (the client's company name is beeped out) and the wave data the player draws |

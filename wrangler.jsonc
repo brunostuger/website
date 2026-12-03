@@ -9,10 +9,12 @@
 
   // Serve the files in this folder. The ones listed in .assetsignore stay off the live site.
   // Requests for /audio/ go to worker.js first; everything else is served straight from the files.
+  // An address that isn't on the site gets 404.html instead of a blank page.
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/audio/*"]
+    "run_worker_first": ["/audio/*"],
+    "not_found_handling": "404-page"
   },
 
   // The web addresses. www.brunostuger.com forwards to brunostuger.com with a redirect rule in Cloudflare.

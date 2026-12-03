@@ -792,6 +792,11 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .footer-row li + li::before { content: none; }
 }
 
+/* The "page not found" page (404.html): centered on the screen */
+.not-found { display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 4rem; }
+.not-found .big-num { margin-top: 1rem; }
+.not-found .buttons { margin-top: 2.25rem; }
+
 /* Visitors who ask for less motion get the finished drawings, no movement */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
