@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share picture for brunostuger.com</title>
+<!--
+  The picture that shows when someone shares a link to brunostuger.com: img/share.png,
+  1200 x 630 pixels, the size LinkedIn, WhatsApp, Slack and X ask for.
+
+  The moving floor in the back is the real effect from the top of the site: the site loads
+  in the frame below with everything else hidden. The words sit on top of it.
+
+  To make the picture again, start the local preview (port 4324), then inside website/ run:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 \
+      --screenshot=img/share.png http://localhost:4324/tools/share-image.html
+  The ripples are random, so each run looks a little different. Run it a few times and keep
+  the one you like best.
+-->
+<style>
+  @font-face { font-family: "Plex Sans"; src: url("../fonts/ibm-plex-sans-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Plex Sans"; src: url("../fonts/ibm-plex-sans-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Plex Mono"; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; }
+
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0a0b0c; }
+  iframe { position: absolute; inset: 0; width: 1200px; height: 630px; border: 0; }
+
+  .card {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 56px 72px 70px;
+    color: #f3f4f6; font: 400 20px/1.4 "Plex Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top row: the name like the site's header, the web address on the right */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .name { display: flex; align-items: center; gap: 14px; }
+  .bars { display: flex; align-items: center; gap: 4px; height: 34px; }
+  .bars i { display: block; width: 5px; border-radius: 3px; }
+  .bars i:nth-child(1) { height: 50%; background: #45d483; }
+  .bars i:nth-child(2) { height: 100%; background: #2dd4bf; }
+  .bars i:nth-child(3) { height: 70%; background: #60a5fa; }
+  .bars i:nth-child(4) { height: 40%; background: #a78bfa; }
+  .name-text {
+    font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -.03em;
+    background: linear-gradient(90deg, #f3f4f6 0%, #f3f4f6 30%, #45d483 62%, #2dd4bf 80%, #60a5fa 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .address { font: 400 22px/1 "Plex Mono", monospace; color: #8b919a; letter-spacing: -.01em; }
+
+  /* "Solutions Engineer | Mexico City" badge, same as the site */
+  .role {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 11px 24px 11px 18px;
+    border: 1.5px solid rgb(69 212 131 / .4); border-radius: 99px;
+    background: rgb(10 11 12 / .55);
+    box-shadow: inset 0 0 0 100px rgb(69 212 131 / .08);
+    font-weight: 500; font-size: 25px; line-height: 1.2;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #45d483; box-shadow: 0 0 0 5px rgb(69 212 131 / .18); }
+  .sep { width: 1.5px; height: 26px; background: rgb(69 212 131 / .4); }
+  .place { display: inline-flex; align-items: center; gap: 7px; color: #c9ccd1; font-weight: 400; }
+  .pin { width: 25px; height: 25px; fill: none; stroke: #45d483; stroke-width: 1.6; stroke-linejoin: round; }
+
+  /* The headline, two tones like the site */
+  h1 { margin: 30px 0 0; font-weight: 400; font-size: 78px; line-height: 1.06; letter-spacing: -.035em; }
+  h1 span { display: block; }
+  h1 .lo { color: #8b919a; }
+</style>
+</head>
+<body>
+  <iframe src="../index.html" title="Site background"></iframe>
+
+  <div class="card">
+    <div class="top">
+      <div class="name">
+        <span class="bars"><i></i><i></i><i></i><i></i></span>
+        <span class="name-text">Bruno Stuger</span>
+      </div>
+      <span class="address">brunostuger.com</span>
+    </div>
+
+    <div>
+      <p class="role" style="margin: 0">
+        <span class="dot"></span>
+        <span>Solutions Engineer</span>
+        <span class="sep"></span>
+        <span class="place">
+          <svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          Mexico City
+        </span>
+      </p>
+      <h1><span class="hi">I run the demo.</span><span class="lo">Then I build what we sold.</span></h1>
+    </div>
+  </div>
+
+  <script>
+    // Inside the frame, hide everything except the moving floor at the top of the site,
+    // and show the floor right away instead of fading it in.
+    const frame = document.querySelector("iframe");
+    frame.addEventListener("load", () => {
+      const hide = frame.contentDocument.createElement("style");
+      hide.textContent = ".skip-link, .site-header, .hero-body, main > :not(.hero), .site-footer { visibility: hidden !important; }" +
+        ".hero-fx { animation: none !important; }";
+      frame.contentDocument.head.append(hide);
+
+      // Each time the frame changes size, the ripples jump 5 seconds ahead. Four nudges get
+      // to the middle of the "conversation", where both voices (green and blue) show.
+      [1201, 1200, 1201, 1200].forEach((width, i) => setTimeout(() => (frame.style.width = width + "px"), 150 * (i + 1)));
+    });
+  </script>
+</body>
+</html>

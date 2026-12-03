@@ -29,13 +29,14 @@ I built it with Claude Code, Anthropic's coding tool. I decided what the site sa
 | `script.js` | The step-by-step drawings, the call player, the moving backgrounds and the scroll motion |
 | `audio/` | A test call to my AI phone dispatcher (the client's company name is beeped out) and the wave data the player draws |
 | `tools/make-call-wave.py` | Python script that measures how loud the call is 20 times a second and saves the wave data |
-| `img/` | My photo and logo, service logos and small icons |
+| `tools/share-image.html` | The page that makes the preview picture for shared links, using the site's own moving background |
+| `img/` | My photo and logo, the preview picture for shared links, service logos and small icons |
 | `favicon.ico`, `apple-touch-icon.png` | The site's icon in browser tabs and on phone home screens |
 | `fonts/` | IBM Plex Sans and IBM Plex Mono |
 | `bruno-stuger-resume.pdf` | My resume |
 | `worker.js` | Sends the call recording in pieces, so it plays on iPhones and you can jump ahead |
 | `wrangler.jsonc` | Cloudflare settings: the site's name, its web addresses, and which requests go to `worker.js` |
-| `.assetsignore` | Files that stay off the live site, like this README and the Python tool |
+| `.assetsignore` | Files that stay off the live site, like this README and the tools |
 
 ## Run it on your computer
 
