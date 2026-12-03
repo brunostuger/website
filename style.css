@@ -130,7 +130,8 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .two-tone p { color: var(--muted); }
 
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 5rem; align-items: start; }
-.card-offset { margin-top: 7rem; }
+/* Right-hand cards sit a little lower, without pushing anything else down */
+.card-offset { transform: translateY(7rem); }
 .card {
   border: 1px solid var(--line); border-radius: 14px;
   background: var(--panel);
@@ -208,6 +209,166 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .upload-bar i { display: block; height: 100%; background: var(--green); transform-origin: left; transform: scaleX(0); transition: transform 1.4s ease-in-out; }
 .upload.on .upload-bar i { transform: scaleX(1); }
 
+/* "Result" box on a card */
+.result {
+  margin-top: 1.25rem; padding: .8rem 1rem;
+  border: 1px solid rgb(69 212 131 / .22); border-radius: 10px;
+  background: rgb(69 212 131 / .05);
+  font-size: .9375rem; line-height: 1.5;
+}
+.result-label { display: block; margin-bottom: .2rem; font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
+
+/* Last card spans the full width: words on the left, drawing on the right */
+.card-wide {
+  grid-column: 1 / -1;
+  margin-top: 7rem; /* clears the lowered card above it */
+  display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 2.5rem;
+  grid-template-areas: "text fig" "result fig" "built fig";
+  grid-template-rows: auto auto 1fr;
+}
+.card-wide .card-text { grid-area: text; }
+.card-wide .result { grid-area: result; }
+.card-wide .drawing { grid-area: fig; margin-top: 0; }
+.card-wide .built { grid-area: built; align-self: end; }
+
+/* Slack drawing: messages appear line by line */
+.chat { display: grid; gap: 1rem; padding: 1rem 1rem 1.1rem; }
+.msg { display: grid; grid-template-columns: 1.75rem 1fr; gap: .7rem; opacity: .3; transition: opacity .35s; }
+.msg:has(.on) { opacity: 1; }
+.avatar {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 6px;
+  background: #262a30; color: #c9ccd1; font-weight: 500; font-size: .75rem;
+}
+.avatar.bot { background: rgb(69 212 131 / .14); color: var(--green); }
+.who { color: var(--text); font-weight: 500; }
+.time { margin-left: .4rem; color: var(--muted); font-weight: 400; font-size: .7rem; }
+.app { margin-left: .35rem; padding: .05rem .3rem; border-radius: 3px; background: #23272d; color: var(--muted); font-weight: 400; font-size: .62rem; text-transform: uppercase; letter-spacing: .04em; }
+.msg-body [data-step] { margin-top: .25rem; color: #c9ccd1; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; }
+.msg-body [data-step].on { opacity: 1; transform: none; }
+.msg-body b { color: var(--text); font-weight: 500; }
+.msg-body .sent { color: var(--green); }
+
+/* Move list: each job crosses over from its old tool to Cloudflare */
+.moves { padding: .4rem 1rem .6rem; }
+.moves li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: .6rem;
+  padding: .55rem 0; border-bottom: 1px dashed #1d2025;
+}
+.moves li:last-child { border-bottom: 0; }
+.job { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #50565f; transition: color .35s; }
+.from, .to { padding: .1rem .45rem; border-radius: 5px; border: 1px solid var(--line-2); font-size: .72rem; transition: color .35s, border-color .35s, background-color .35s, opacity .35s; }
+.from { color: #c9ccd1; }
+.to { color: var(--muted); opacity: .25; }
+.to-arrow { color: #50565f; transition: color .35s; }
+.moves li.on .job { color: #c9ccd1; }
+.moves li.on .from { color: #6b717a; border-color: #23272d; text-decoration: line-through; }
+.moves li.on .to-arrow { color: var(--green); }
+.moves li.on .to { opacity: 1; color: var(--green); border-color: rgb(69 212 131 / .45); background: rgb(69 212 131 / .08); }
+
+/* Solar drawing: a bar for each month's power bill, then the project's stages */
+.bills { padding: 1rem 1rem 1.1rem; border-bottom: 1px solid var(--line); }
+.bills-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; color: #c9ccd1; }
+.shared { color: #50565f; transition: color .35s; }
+.bills.on .shared { color: var(--green); }
+.bill-bars { display: flex; align-items: flex-end; gap: .35rem; height: 5rem; margin-top: 1rem; }
+.bill-bars i {
+  flex: 1; height: calc(var(--h) * 1%);
+  border-radius: 2px 2px 0 0; background: rgb(69 212 131 / .55);
+  transform-origin: bottom; transform: scaleY(0);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--n) * 50ms);
+}
+.bills.on .bill-bars i { transform: scaleY(1); }
+.months { display: flex; gap: .35rem; margin-top: .4rem; }
+.months span { flex: 1; text-align: center; font-size: .62rem; color: #50565f; }
+
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); padding: 1.1rem .25rem 1.2rem; }
+.stages li { position: relative; padding-top: 1.4rem; text-align: center; font-size: .72rem; color: #50565f; transition: color .35s; }
+.stages li::before {
+  content: ""; position: absolute; z-index: 1; top: .2rem; left: 50%;
+  width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%;
+  background: #0c0d0f; border: 1px solid var(--line-2);
+  transition: background-color .35s, border-color .35s, box-shadow .35s;
+}
+/* the line between two stages */
+.stages li + li::after { content: ""; position: absolute; top: calc(.2rem + 5px); right: 50%; width: 100%; height: 1px; background: var(--line-2); transition: background-color .35s; }
+.stages li.on { color: #c9ccd1; }
+.stages li.on::before { background: var(--green); border-color: var(--green); }
+.stages li.on::after { background: var(--green); }
+.stages li.now::before { box-shadow: 0 0 0 5px rgb(69 212 131 / .18); }
+.stages li.done.on { color: var(--green); }
+
+/* Sections 4 to 7 share the same spacing and a thin line on top */
+.section { padding-block: 7rem; border-top: 1px solid var(--line); }
+
+/* 4. With customers: four boxes with thin lines between them */
+.points {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 4.5rem;
+  background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.point { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding: 2rem; background: var(--bg); }
+.icon { width: 1.5rem; height: 1.5rem; margin-top: .15rem; fill: none; stroke: var(--green); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.point-text { line-height: 1.6; }
+.point-text h3, .point-text p { display: inline; font: inherit; }
+.point-text h3 { font-weight: 500; }
+.point-text p { color: var(--muted); }
+.point-text b { color: var(--text); font-weight: 500; }
+
+/* 5. About: photo under the big 03, words on the right */
+.photo { display: block; width: 11rem; height: auto; aspect-ratio: 1; margin: 2.5rem 0 0 6px; border-radius: 50%; outline: 1px solid var(--line-2); outline-offset: 6px; }
+.about-main { min-width: 0; }
+.about-title { font-weight: 400; font-size: clamp(1.5rem, 2.7vw, 2.375rem); line-height: 1.22; letter-spacing: -.025em; }
+.story { max-width: 42rem; margin-top: 1.5rem; }
+.story p { color: var(--muted); font-size: 1.125rem; }
+.story p + p { margin-top: 1.1rem; }
+.sub-label { margin-top: 3.5rem; font: 500 .8125rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #c9ccd1; }
+.rows { margin-top: 1.25rem; }
+.rows.facts { margin-top: 2.5rem; border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.row dt { color: var(--text); font-size: .9375rem; padding-top: .15rem; }
+.row dd { color: var(--muted); font-size: .9375rem; }
+.row .tags { margin-top: 0; }
+
+/* 6. Resume: a file card with a tiny page drawing */
+.file {
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+  margin-top: 2.5rem; padding: 1.25rem; max-width: 40rem;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+}
+.page {
+  display: grid; align-content: start; gap: 4px; flex: none;
+  width: 3rem; height: 3.9rem; padding: .45rem .4rem;
+  border: 1px solid var(--line-2); border-radius: 4px; background: #0c0d0f;
+}
+.page b, .page i { display: block; height: 2px; border-radius: 1px; background: #2f343b; }
+.page b { width: 60%; background: var(--green); margin-top: 2px; }
+.page i:nth-child(3n) { width: 75%; }
+.file-name { flex: 1; min-width: 12rem; display: grid; gap: .15rem; font: 400 .875rem/1.4 var(--mono); color: var(--text); }
+.file-name .muted { font-size: .8125rem; }
+
+/* 7. Contact */
+.contact { padding-bottom: 0; }
+.contact-title { font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.06; letter-spacing: -.035em; }
+.contact-text { margin-top: 1.25rem; max-width: 34rem; color: var(--muted); font-size: 1.125rem; }
+.contact-list { display: grid; gap: .75rem; margin-top: 2rem; font: 400 .9375rem var(--mono); }
+.contact-list div { display: flex; gap: 1rem; }
+.contact-list dt { width: 4.5rem; color: var(--muted); }
+.contact-list a { text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; overflow-wrap: anywhere; }
+.contact-list a:hover { border-color: var(--green); }
+.contact .buttons { margin-top: 2.25rem; }
+.wave-small {
+  height: 5.5rem; margin-top: 5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+          mask-image: linear-gradient(to right, transparent, #000 30%);
+}
+
+/* 8. Footer */
+.site-footer { border-top: 1px solid var(--line); }
+.footer-row { display: flex; flex-wrap: wrap; gap: .5rem 0; padding-block: 2rem; font: 400 .8125rem var(--mono); color: var(--muted); }
+.footer-row li + li::before { content: "·"; margin-inline: .75rem; color: #50565f; }
+.footer-row a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.footer-row a:hover { border-color: var(--green); }
+
 /* Tablets */
 @media (max-width: 60rem) {
   .stats { grid-template-columns: 1fr 1fr; }
@@ -216,7 +377,12 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
   .section-head { grid-template-columns: 1fr; gap: 1rem; }
   .big-num { font-size: 4.5rem; margin-top: .75rem; }
   .cards { grid-template-columns: 1fr; }
-  .card-offset { margin-top: 0; }
+  .card-offset { transform: none; }
+  .card-wide { display: block; margin-top: 0; }
+  .card-wide .drawing { margin-top: 1.5rem; }
+  .points { grid-template-columns: 1fr; margin-top: 3rem; }
+  .photo { width: 9rem; margin-top: 1.75rem; }
+  .row { grid-template-columns: 8.5rem 1fr; }
 }
 
 /* Phones */
@@ -246,6 +412,19 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
   .flow::before { left: 1rem; }
   .flow li { grid-template-columns: 4.6rem 1fr; }
   .flow li::before { left: -1.4rem; }
+  .moves { padding-inline: .8rem; }
+  .moves li { gap: .45rem; }
+  .section { padding-block: 4.5rem; }
+  .contact { padding-bottom: 0; }
+  .point { padding: 1.5rem 1.25rem; gap: .9rem; }
+  .photo { width: 7.5rem; margin-top: 1.25rem; }
+  .story p { font-size: 1.0625rem; }
+  .sub-label { margin-top: 2.75rem; }
+  .row { grid-template-columns: 1fr; gap: .6rem; }
+  .file .btn { width: 100%; }
+  .wave-small { height: 4.5rem; margin-top: 3.5rem; }
+  .footer-row { flex-direction: column; gap: .4rem; }
+  .footer-row li + li::before { content: none; }
 }
 
 /* Visitors who ask for less motion get the finished drawings, no movement */

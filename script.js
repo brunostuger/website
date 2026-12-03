@@ -90,13 +90,20 @@ function voiceWave(canvas) {
     visible && !document.hidden ? play() : stop();
   });
 }
-voiceWave(document.querySelector(".wave"));
+// One wave at the top, a smaller one at the bottom in Contact.
+document.querySelectorAll(".wave").forEach(voiceWave);
 
 // 3. Drawings: steps light up one by one, hold, then start again.
 function sequence(figure) {
   const steps = [...figure.querySelectorAll("[data-step]")];
   const timer = figure.querySelector("[data-timer]");
-  if (calm) { steps.forEach((s) => s.classList.add("on")); if (timer) timer.textContent = "00:48"; return; }
+  const count = figure.querySelector("[data-count]"); // shows how many steps are done, like "3 of 5"
+  if (calm) {
+    steps.forEach((s) => s.classList.add("on"));
+    if (timer) timer.textContent = "00:48";
+    if (count) count.textContent = steps.length;
+    return;
+  }
 
   let index = 0, clock = null, seconds = 0, tick = null;
 
@@ -104,12 +111,14 @@ function sequence(figure) {
     steps.forEach((s) => s.classList.remove("on", "now"));
     index = 0; seconds = 0;
     if (timer) timer.textContent = "00:00";
+    if (count) count.textContent = 0;
   }
   function next() {
     if (index < steps.length) {
       steps.forEach((s) => s.classList.remove("now"));
       steps[index].classList.add("on", "now");
       index++;
+      if (count) count.textContent = index;
       clock = setTimeout(next, 1000);
     } else {
       clock = setTimeout(() => { reset(); clock = setTimeout(next, 700); }, 3500);

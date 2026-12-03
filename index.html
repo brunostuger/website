@@ -41,6 +41,7 @@
         </h1>
         <p class="hero-text">Consultative selling and live demos since 2020. About 4 years building AI phone agents, API integrations and automations for small businesses. Bilingual in English and Spanish. Working remotely with US companies since 2022.</p>
         <div class="buttons">
+          <!-- Points to the Resume section until the PDF exists (Task 6) -->
           <a class="btn btn-fill" href="#resume">Download resume</a>
           <a class="btn btn-line" href="#at-work">See my work</a>
         </div>
@@ -161,10 +162,307 @@
               </ul>
             </div>
           </article>
+
+          <!-- Card 3: Towbook revenue sync. The drawing is a Slack message that starts the sync. -->
+          <article class="card">
+            <div class="card-text">
+              <h3>Towbook revenue sync.</h3>
+              <p>Finds each ad call in Towbook, checks if the job was completed or canceled, and works out the real revenue after card fees. Then it sends the numbers to Google Sheets and Google Ads. A Slack message starts it, and it runs on a Mac or in the cloud.</p>
+            </div>
+            <p class="result"><span class="result-label">Result</span>About 30 minutes of manual work per towing company, down to about 3 minutes of a person's time.</p>
+
+            <figure class="drawing" data-sequence>
+              <div class="screen" role="img" aria-label="Drawing with made-up data: in Slack, Bruno asks the revenue bot to run last week for Acme Towing. The bot logs in to Towbook and finds 14 ad calls: 11 completed and 3 canceled. It works out 2,960 dollars after card fees and sends the numbers to Google Sheets and Google Ads.">
+                <div class="screen-bar">
+                  <span># revenue-sync</span>
+                  <span class="muted">Slack</span>
+                </div>
+                <div class="chat">
+                  <div class="msg">
+                    <span class="avatar">B</span>
+                    <div class="msg-body">
+                      <p class="who">Bruno <span class="time">9:02 AM</span></p>
+                      <p data-step>@revenue-bot run Acme Towing, last week</p>
+                    </div>
+                  </div>
+                  <div class="msg">
+                    <span class="avatar bot">R</span>
+                    <div class="msg-body">
+                      <p class="who">revenue-bot <span class="app">App</span> <span class="time">9:02 AM</span></p>
+                      <p data-step>Logged in to Towbook. Found 14 ad calls.</p>
+                      <p data-step>11 completed · 3 canceled</p>
+                      <p data-step>Revenue after card fees: <b>$2,960</b></p>
+                      <p data-step class="sent">✓ Sent to Google Sheets and Google Ads</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Sample data</figcaption>
+            </figure>
+
+            <div class="built">
+              <p class="built-label">Built with</p>
+              <ul class="tags">
+                <li>Puppeteer</li><li>Cloudflare Workers</li><li>Slack</li><li>Integrately</li><li>Google Ads</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 4: off Zapier -->
+          <article class="card card-offset">
+            <div class="card-text">
+              <h3>Off Zapier and onto code.</h3>
+              <p>Replaced about 50 Zapier, n8n and Integrately automations with Cloudflare Workers and Slack bots. Moved client sites from WordPress, Webflow and Unbounce to GitHub and Cloudflare.</p>
+            </div>
+            <p class="result"><span class="result-label">Result</span>About $800 a month saved.</p>
+
+            <figure class="drawing" data-sequence>
+              <div class="screen" role="img" aria-label="Drawing with made-up data: five jobs move one by one. Four automations move from Zapier, n8n and Integrately to Cloudflare Workers, and a client website moves from WordPress to Cloudflare.">
+                <div class="screen-bar">
+                  <span>Moving to Cloudflare</span>
+                  <span class="muted"><span data-count>0</span> of 5 moved</span>
+                </div>
+                <ul class="moves">
+                  <li data-step><span class="job">lead-alert</span><span class="from">Zapier</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
+                  <li data-step><span class="job">missed-call</span><span class="from">n8n</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
+                  <li data-step><span class="job">ad-report</span><span class="from">Integrately</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
+                  <li data-step><span class="job">form-to-sheet</span><span class="from">Zapier</span><span class="to-arrow">→</span><span class="to">Worker</span></li>
+                  <li data-step class="done"><span class="job">website</span><span class="from">WordPress</span><span class="to-arrow">→</span><span class="to">Cloudflare</span></li>
+                </ul>
+              </div>
+              <figcaption>Sample data</figcaption>
+            </figure>
+
+            <div class="built">
+              <p class="built-label">Built with</p>
+              <ul class="tags">
+                <li>Cloudflare Workers</li><li>Slack API</li><li>GitHub</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 5: solar pipeline (wide card on big screens) -->
+          <article class="card card-wide">
+            <div class="card-text">
+              <h3>Solar sales pipeline.</h3>
+              <p>Sent sold jobs into installers' Salesforce through their API, so each project was tracked from equipment purchase to install. Added UtilityAPI so homeowners could share their power bill history online, which removed the biggest sales objection.</p>
+            </div>
+            <p class="result"><span class="result-label">Result</span>SQL on ad and customer data moved the budget to the best audiences and raised projects sold by 7%.</p>
+
+            <figure class="drawing" data-sequence>
+              <div class="screen" role="img" aria-label="Drawing with made-up data: a homeowner shares 12 months of power bills through UtilityAPI. The sold project goes into the installer's Salesforce and moves from sold to equipment to installed.">
+                <div class="screen-bar">
+                  <span>Project #2207</span>
+                  <span class="muted">Installer's Salesforce</span>
+                </div>
+                <div class="bills" data-step>
+                  <p class="bills-head"><span>Power bills · last 12 months</span><span class="shared">✓ Shared via UtilityAPI</span></p>
+                  <div class="bill-bars">
+                    <i style="--h: 55; --n: 0"></i><i style="--h: 50; --n: 1"></i><i style="--h: 48; --n: 2"></i><i style="--h: 57; --n: 3"></i>
+                    <i style="--h: 72; --n: 4"></i><i style="--h: 90; --n: 5"></i><i style="--h: 100; --n: 6"></i><i style="--h: 97; --n: 7"></i>
+                    <i style="--h: 82; --n: 8"></i><i style="--h: 63; --n: 9"></i><i style="--h: 52; --n: 10"></i><i style="--h: 58; --n: 11"></i>
+                  </div>
+                  <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+                </div>
+                <ol class="stages">
+                  <li data-step>Sold</li>
+                  <li data-step>Synced</li>
+                  <li data-step>Equipment</li>
+                  <li data-step class="done">Installed</li>
+                </ol>
+              </div>
+              <figcaption>Sample data</figcaption>
+            </figure>
+
+            <div class="built">
+              <p class="built-label">Built with</p>
+              <ul class="tags">
+                <li>Salesforce API</li><li>UtilityAPI</li><li>PostgreSQL</li><li>SQL</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- 4. With customers -->
+    <section class="section" id="customers" aria-labelledby="customers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-mark">
+            <p class="label"><span class="tick" aria-hidden="true"></span>With customers</p>
+            <span class="big-num" aria-hidden="true">02</span>
+          </div>
+          <div class="two-tone">
+            <h2 id="customers-title">I've sold with live demos since 2020.</h2>
+            <p>Building is half the job. The other half is finding the real problem, showing the fix and staying around after launch.</p>
+          </div>
+        </div>
+
+        <ul class="points">
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10.5 8v4l3.5-2z"/><path d="M8 20h8M12 16v4"/></svg>
+            <div class="point-text">
+              <h3>Live demos.</h3>
+              <p>About <b>3 live screen-share demos a day</b> at Sunforce, on solar systems around $25K. At SOLARI I built live 3D Aurora Solar closing demos. The close rate went up <b>10 points</b>, and my own close rate was <b>26%</b>.</p>
+            </div>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M16.5 14.3c2.6.1 4.2 2 4.2 4.7"/></svg>
+            <div class="point-text">
+              <h3>Training teams.</h3>
+              <p>Trained and led 10 setters and 5 closers at Sunforce. Setter success went from <b>8% to 15%</b>, and close rates from <b>12% to 20%</b>. At SOLARI I helped hire and train 9 setters and 3 closers.</p>
+            </div>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16.5h5"/></svg>
+            <div class="point-text">
+              <h3>Writing the process.</h3>
+              <p>Wrote the SOPs and the two-call structure for a remote sales process at Elevation Solar. Other reps adopted it.</p>
+            </div>
+          </li>
+          <li class="point">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6 4.5 12 2.5-6h5.5"/></svg>
+            <div class="point-text">
+              <h3>Staying on after launch.</h3>
+              <p>Technical contact and escalation point for <b>18 clients</b>. One towing client said he was losing calls. I traced them through the system logs to a setting he had changed, calmed things down, offered a free month and kept the account.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-mark">
+            <p class="label"><span class="tick" aria-hidden="true"></span>About</p>
+            <span class="big-num" aria-hidden="true">03</span>
+            <img class="photo" src="img/bruno.webp" width="320" height="320" alt="Bruno Stuger" loading="lazy" decoding="async">
+          </div>
+
+          <div class="about-main">
+            <h2 id="about-title" class="about-title">Hi, I'm Bruno.</h2>
+            <div class="story">
+              <p>I started in a call center, helping airline passengers in English and Spanish. Then I sold solar: door to door in Las Vegas first, then remotely with live screen-share demos. Selling taught me to ask good questions and to show instead of tell.</p>
+              <p>In 2023 I helped start SOLARI. The company needed a CRM, a website, a database and automations, and I set them all up. That's when building became part of my job. Today I sell and onboard clients, design their systems and stay on as their technical contact after launch.</p>
+              <p>I studied music production and audio engineering in Mexico City.</p>
+            </div>
+
+            <h3 class="sub-label">Skills</h3>
+            <dl class="rows">
+              <div class="row">
+                <dt>Voice AI</dt>
+                <dd><ul class="tags"><li>ElevenLabs</li><li>Retell AI</li><li>Twilio</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>Code</dt>
+                <dd><ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>PostgreSQL</li><li>SQLite / D1</li><li>Git and GitHub</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>APIs and CRMs</dt>
+                <dd><ul class="tags"><li>REST APIs</li><li>Webhooks</li><li>Salesforce</li><li>HubSpot</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>Cloud</dt>
+                <dd><ul class="tags"><li>Cloudflare Workers</li><li>AWS Lambda</li><li>AWS S3</li><li>Supabase</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>Automation</dt>
+                <dd><ul class="tags"><li>n8n</li><li>Zapier</li><li>Puppeteer</li></ul></dd>
+              </div>
+              <div class="row">
+                <dt>AI tools</dt>
+                <dd><ul class="tags"><li>OpenAI API</li><li>Claude Code</li><li>MCP</li></ul></dd>
+              </div>
+            </dl>
+
+            <dl class="rows facts">
+              <div class="row">
+                <dt>Languages</dt>
+                <dd>English (C2), Spanish (native)</dd>
+              </div>
+              <div class="row">
+                <dt>Education</dt>
+                <dd>Bachelor's degree in Music Production and Audio Engineering, Centro Universitario de Música Fermatta</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Resume -->
+    <section class="section" id="resume" aria-labelledby="resume-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-mark">
+            <p class="label"><span class="tick" aria-hidden="true"></span>Resume</p>
+            <span class="big-num" aria-hidden="true">04</span>
+          </div>
+          <div>
+            <div class="two-tone">
+              <h2 id="resume-title">The one-page version.</h2>
+              <p>Everything above on one page, ready to print or forward.</p>
+            </div>
+
+            <div class="file">
+              <div class="page" aria-hidden="true"><b></b><i></i><i></i><i></i><b></b><i></i><i></i><i></i></div>
+              <p class="file-name">bruno-stuger-resume.pdf<span class="muted">1 page</span></p>
+              <!-- The PDF itself gets made in Task 6 -->
+              <a class="btn btn-fill" href="bruno-stuger-resume.pdf" download>Download resume (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-mark">
+            <p class="label"><span class="tick" aria-hidden="true"></span>Contact</p>
+            <span class="big-num" aria-hidden="true">05</span>
+          </div>
+          <div>
+            <h2 id="contact-title" class="contact-title">Let's talk.</h2>
+            <p class="contact-text">Email is the best way to reach me. I reply in English or Spanish.</p>
+
+            <dl class="contact-list">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:bruno_stuger@hotmail.com">bruno_stuger@hotmail.com</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/brunostuger">github.com/brunostuger</a></dd>
+              </div>
+              <!-- LinkedIn row goes here once the profile is ready (see the LinkedIn task in docs/PLAN.md) -->
+            </dl>
+
+            <div class="buttons">
+              <a class="btn btn-fill" href="mailto:bruno_stuger@hotmail.com">Email me</a>
+              <!-- Becomes the LinkedIn button once the profile is ready -->
+              <a class="btn btn-line" href="https://github.com/brunostuger">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <canvas class="wave wave-small" aria-hidden="true"></canvas>
+    </section>
   </main>
 
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul class="footer-row">
+        <li>© 2026 Bruno Stuger</li>
+        <li>Built with Claude Code</li>
+        <li><a href="https://github.com/brunostuger/website">Site code on GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
