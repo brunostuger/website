@@ -544,9 +544,10 @@ function scrollMotion() {
   }, { rootMargin: "0px 0px -8% 0px" });
   items.forEach((el) => { el.classList.add("reveal"); seen.observe(el); });
 
-  // Result numbers count up the first time they show. A number right after an arrow
-  // ("300 → 30") starts at the number before it and drops, so the change is easy to see.
-  // Screen readers get the finished sentence right away.
+  // Result numbers count up from 0 the first time they show. Results with an arrow
+  // ("300 → 30") stay still: counting there made the line longer than the final one,
+  // so on phones it wrapped and the page jumped. Screen readers get the finished
+  // sentence right away.
   const counted = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -563,8 +564,8 @@ function scrollMotion() {
   document.querySelectorAll(".result-big").forEach((p) => {
     const sentence = p.textContent;
     const parts = sentence.split(/(\d+)/); // the numbers end up in the odd places
-    if (parts.length < 2) return;
-    const from = parts.map((part, i) => (i % 2 ? (parts[i - 1].includes("→") ? Number(parts[i - 2]) : 0) : part));
+    if (parts.length < 2 || sentence.includes("→")) return;
+    const from = parts.map((part, i) => (i % 2 ? 0 : part)); // numbers start at 0, words stay
     const said = document.createElement("span");
     said.className = "sr-only";
     said.textContent = sentence;

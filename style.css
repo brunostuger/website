@@ -626,6 +626,11 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .motion :is(.card, .file):hover::after { opacity: 1; }
 }
 
+/* Printing the page shows everything, even parts nobody scrolled to yet */
+@media print {
+  .motion .reveal { opacity: 1; translate: none; }
+}
+
 /* Phones: pillars are stacked, so each appears on its own as it scrolls in */
 @media (max-width: 40rem) {
   .motion .pillar { --d: 0s; }
