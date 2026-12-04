@@ -17,7 +17,7 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 ## How it's hosted
 
 - Cloudflare Workers serves the files from its network. `www.brunostuger.com` forwards to `brunostuger.com`, and every visit uses https.
-- A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from, so the live site always matches this repo.
+- A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from. The hook uploads only when GitHub will take the push, only plain files (no links to other files, no secret files), and nothing on a practice push (`git push --dry-run`).
 - There's one small piece of server code, `worker.js`. Cloudflare's file hosting always sends whole files, but audio players ask for one piece at a time, and Safari on iPhones won't play audio without that. So requests for the call recording go through `worker.js`, which sends just the piece asked for.
 
 ## What's in here
@@ -37,17 +37,21 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 | `bruno-stuger-resume.pdf` | My resume |
 | `worker.js` | Sends the call recording in pieces, so it plays on iPhones and you can jump ahead |
 | `wrangler.jsonc` | Cloudflare settings: the site's name, its web addresses, and which requests go to `worker.js` |
-| `.assetsignore` | Files that stay off the live site, like this README and the tools |
+| `tests/` | Tests for `worker.js` that run on any computer with Node.js |
+| `.assetsignore` | Files that stay off the live site, like the READMEs, the tools and the tests |
+| `.gitignore` | Files git never saves, like secret files and Mac folder settings |
+
+Each folder has its own short README that explains its files.
 
 ## Run it on your computer
 
 Any static file server works. With Node.js installed, run this inside the folder:
 
 ```bash
-npx http-server -p 4324 -c-1
+npx http-server -a 127.0.0.1 -p 4324 -c-1
 ```
 
-Then open http://localhost:4324.
+Then open http://localhost:4324. The tests for `worker.js` run with `node --test tests/`.
 
 ## Credits
 
