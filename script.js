@@ -793,6 +793,8 @@ function callPlayer(box) {
   audio.addEventListener("waiting", () => box.classList.add("is-loading"));
   audio.addEventListener("playing", () => box.classList.remove("is-loading"));
   audio.addEventListener("ended", () => seek(0));
+  // If the recording can't load (no signal), stop, so the button goes back to "Play".
+  audio.addEventListener("error", () => audio.pause());
 
   // Drag the tape to move through the call; a tap plays or pauses.
   // With less motion, a tap jumps straight to that point instead.
