@@ -9,17 +9,32 @@ export default {
     // Get the whole file from the site's files.
     const ask = new Headers(request.headers);
     ask.delete("Range");
+    ask.delete("If-Range");
     const file = await env.ASSETS.fetch(new Request(request, { headers: ask }));
 
     // Tell the player it may ask for pieces.
     const headers = new Headers(file.headers);
     headers.set("Accept-Ranges", "bytes");
+    const whole = () => new Response(file.body, { status: file.status, headers });
 
-    // No piece asked for, or no file found: answer as is.
+    // No piece asked for, or no file found: send the whole answer as is.
     // A piece looks like "bytes=100-199", "bytes=100-" (to the end) or "bytes=-100" (the last 100).
     const piece = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
     if (!piece || (piece[1] === "" && piece[2] === "") || file.status !== 200 || request.method !== "GET") {
-      return new Response(file.body, { status: file.status, headers });
+      return whole();
+    }
+
+    // "If-Range" means: send a piece only if the file is still the one the player has.
+    // The file's ETag is its fingerprint. If it changed (a new recording went live), a piece
+    // of the new file would not fit the old one, so send the whole new file instead.
+    const playerHas = request.headers.get("If-Range");
+    if (playerHas !== null && (playerHas.startsWith("W/") || playerHas !== file.headers.get("ETag"))) {
+      return whole();
+    }
+
+    // A backwards piece like "bytes=5-3" isn't a real piece, so it's ignored too.
+    if (piece[1] !== "" && piece[2] !== "" && Number(piece[1]) > Number(piece[2])) {
+      return whole();
     }
 
     const bytes = await file.arrayBuffer();
@@ -33,7 +48,7 @@ export default {
       end = piece[2] === "" ? size - 1 : Math.min(Number(piece[2]), size - 1);
     }
 
-    // A piece outside the file gets "416 Range Not Satisfiable".
+    // A piece that starts past the end of the file gets "416 Range Not Satisfiable".
     if (start >= size || start > end) {
       return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
     }
