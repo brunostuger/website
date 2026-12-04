@@ -41,6 +41,11 @@ const LIGHT = { green: [69, 212, 131], teal: [45, 212, 191], blue: [96, 165, 250
 const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
 const rand = (min, max) => min + Math.random() * (max - min);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
+// Replaces what's inside an element. (Like replaceChildren, which very old browsers lack.)
+function setContent(el, ...parts) {
+  el.textContent = "";
+  el.append(...parts);
+}
 // A box with rounded corners. Browsers too old for roundRect get square corners instead.
 const roundedBox = (ctx, x, y, w, h, r) => (ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h));
 
@@ -739,12 +744,12 @@ function callPlayer(box) {
     const line = time > 0 ? lines.filter((l) => l.start <= time).pop() : undefined;
     if (line === shown) return;
     shown = line;
-    if (!line) { caption.dataset.who = ""; caption.replaceChildren(hint); return; }
+    if (!line) { caption.dataset.who = ""; setContent(caption, hint); return; }
     const who = document.createElement("span");
     who.className = "who";
     who.textContent = line.name;
     caption.dataset.who = line.who;
-    caption.replaceChildren(who, line.said.cloneNode(true));
+    setContent(caption, who, line.said.cloneNode(true));
   }
 
   function seek(t) {
@@ -821,14 +826,19 @@ function callPlayer(box) {
     e.preventDefault();
   });
 
-  // Everything is ready: swap the browser's plain audio player for ours.
+  // Everything is ready: swap the browser's plain audio player for ours. If drawing it
+  // fails the first time (a very old browser), the plain player comes back.
   audio.controls = false;
   audio.hidden = true;
   box.querySelectorAll("[data-ui]").forEach((el) => (el.hidden = false));
   box.classList.toggle("calm", calm);
-
-  resize();
-  update();
+  try {
+    resize();
+    update();
+  } catch (error) {
+    plainPlayer();
+    throw error;
+  }
   window.addEventListener("resize", resize);
   document.fonts.ready.then(draw); // redraw once the code-style font is ready for the labels
 }
@@ -927,7 +937,7 @@ function scrollMotion() {
     const shown = document.createElement("span");
     shown.setAttribute("aria-hidden", "true");
     shown.textContent = parts.map((part, i) => (i % 2 ? from[i] : part)).join("");
-    p.replaceChildren(said, shown);
+    setContent(p, said, shown);
     p.count = { shown, parts: parts.map((part, i) => (i % 2 ? Number(part) : part)), from };
     counted.observe(p);
   });

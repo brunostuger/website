@@ -17,7 +17,7 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 ## How it's hosted
 
 - Cloudflare Workers serves the files from its network. `www.brunostuger.com` forwards to `brunostuger.com`, and every visit uses https.
-- A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from. The hook uploads only when GitHub will take the push, only plain files (no links to other files, no secret files), and nothing on a practice push (`git push --dry-run`).
+- A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from. Before uploading, the hook checks that GitHub has nothing newer, that `worker.js` and `wrangler.jsonc` are the versions I reviewed, and that there are only plain files (no links to other files, no secret files). A practice push (`git push --dry-run`) uploads nothing.
 - There's one small piece of server code, `worker.js`. Cloudflare's file hosting always sends whole files, but audio players ask for one piece at a time, and Safari on iPhones won't play audio without that. So requests for the call recording go through `worker.js`, which sends just the piece asked for.
 
 ## What's in here
