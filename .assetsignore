@@ -4,9 +4,11 @@
 .assetsignore
 .wrangler
 .DS_Store
-.env
+.env*
+.dev.vars*
 node_modules
 wrangler.jsonc
 worker.js
-/README.md
+README.md
 tools
+tests

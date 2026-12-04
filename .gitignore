@@ -1,3 +1,5 @@
+# Files git never saves: Mac folder settings, secret files and Wrangler's local working files.
 .DS_Store
-.env
+.env*
+.dev.vars*
 .wrangler/
