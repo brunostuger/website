@@ -3,20 +3,33 @@
 // Visitors who ask for less motion get still pictures.
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 1. Phone menu: the button opens and closes the links.
-const menuBtn = document.querySelector(".menu-btn");
-const nav = document.getElementById("site-nav");
-menuBtn.addEventListener("click", () => {
-  const open = menuBtn.getAttribute("aria-expanded") === "true";
-  menuBtn.setAttribute("aria-expanded", String(!open));
-  nav.classList.toggle("open", !open);
-});
-nav.addEventListener("click", (e) => {
-  if (e.target.closest("a")) {
-    menuBtn.setAttribute("aria-expanded", "false");
-    nav.classList.remove("open");
+// Starts one part of the page. If that part fails, for example in an older browser that
+// lacks a newer feature, the error goes to the console and the other parts still start.
+function safely(part) {
+  try {
+    part();
+  } catch (error) {
+    console.error(error);
   }
-});
+}
+
+// 1. Phone menu: the button opens and closes the links.
+function phoneMenu() {
+  const menuBtn = document.querySelector(".menu-btn");
+  const nav = document.getElementById("site-nav");
+  menuBtn.addEventListener("click", () => {
+    const open = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!open));
+    nav.classList.toggle("open", !open);
+  });
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      nav.classList.remove("open");
+    }
+  });
+}
+safely(phoneMenu);
 
 // 2. Moving backgrounds, each drawn on a canvas behind the words. Sound ripples fill the
 // top of the page. Faint signal routes sit behind 02 With customers and faint light lines
@@ -28,6 +41,8 @@ const LIGHT = { green: [69, 212, 131], teal: [45, 212, 191], blue: [96, 165, 250
 const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
 const rand = (min, max) => min + Math.random() * (max - min);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
+// A box with rounded corners. Browsers too old for roundRect get square corners instead.
+const roundedBox = (ctx, x, y, w, h, r) => (ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h));
 
 // A soft round glow, drawn once and reused, so each frame stays cheap.
 function glowDot(color, size = 64) {
@@ -205,7 +220,7 @@ function signalRoutes() {
 
   function box(ctx, x, y, size, stroke, fill) {
     ctx.beginPath();
-    ctx.roundRect(x - size / 2, y - size / 2, size, size, size * 0.28);
+    roundedBox(ctx, x - size / 2, y - size / 2, size, size, size * 0.28);
     ctx.fillStyle = fill; ctx.fill();
     ctx.strokeStyle = stroke; ctx.stroke();
   }
@@ -468,7 +483,7 @@ function movingBackground(canvas, picture) {
 }
 // Each canvas names its picture in data-fx.
 const PICTURES = { ripples, routes: signalRoutes, lines: lightLines };
-document.querySelectorAll("canvas[data-fx]").forEach((canvas) => movingBackground(canvas, PICTURES[canvas.dataset.fx]()));
+document.querySelectorAll("canvas[data-fx]").forEach((canvas) => safely(() => movingBackground(canvas, PICTURES[canvas.dataset.fx]())));
 
 // 3. Drawings: steps light up one by one, hold, then start again.
 function sequence(figure) {
@@ -519,27 +534,30 @@ function sequence(figure) {
     entry.isIntersecting ? play() : stop();
   }, { threshold: 0.4 }).observe(figure);
 }
-document.querySelectorAll("[data-sequence]").forEach(sequence);
+document.querySelectorAll("[data-sequence]").forEach((figure) => safely(() => sequence(figure)));
 
 // 4. Resume reader: on a computer, "View" opens the PDF in a popup on this page.
 // On phones the link opens the PDF in a new tab instead, because phone browsers
 // show PDFs inside popups poorly.
-const viewer = document.getElementById("resume-viewer");
-const frame = viewer.querySelector("iframe");
-const computer = window.matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)");
+function resumeViewer() {
+  const viewer = document.getElementById("resume-viewer");
+  const frame = viewer.querySelector("iframe");
+  const computer = window.matchMedia("(min-width: 48rem) and (hover: hover) and (pointer: fine)");
 
-document.querySelectorAll("[data-view-pdf]").forEach((link) => {
-  link.addEventListener("click", (e) => {
-    if (!computer.matches || typeof viewer.showModal !== "function") return;
-    e.preventDefault();
-    // Load the PDF only the first time. "navpanes=0" hides the page-list sidebar (it's one page).
-    if (!frame.src) frame.src = link.getAttribute("href") + "#navpanes=0";
-    viewer.showModal();
+  document.querySelectorAll("[data-view-pdf]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (!computer.matches || typeof viewer.showModal !== "function") return;
+      e.preventDefault();
+      // Load the PDF only the first time. "navpanes=0" hides the page-list sidebar (it's one page).
+      if (!frame.src) frame.src = link.getAttribute("href") + "#navpanes=0";
+      viewer.showModal();
+    });
   });
-});
-viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
-// A click on the dark area around the popup closes it too. (Esc works on its own.)
-viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  viewer.querySelector("[data-close]").addEventListener("click", () => viewer.close());
+  // A click on the dark area around the popup closes it too. (Esc works on its own.)
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+}
+safely(resumeViewer);
 
 // 5. Call player in the dispatcher card. It plays the real test call while the call's
 // own wave scrolls past a fixed green line, like tape passing a tape head. Green bars are
@@ -576,16 +594,28 @@ function callPlayer(box) {
   logo.src = "img/logos/cloudflare-workers.svg";
   logo.onload = () => draw();
 
-  // Swap the browser's plain audio player for ours.
-  audio.controls = false;
-  audio.hidden = true;
-  box.querySelectorAll("[data-ui]").forEach((el) => (el.hidden = false));
-  box.classList.toggle("calm", calm);
+  // Our player shows the browser's plain one again if anything goes wrong.
+  function plainPlayer() {
+    box.querySelectorAll("[data-ui]").forEach((el) => (el.hidden = true));
+    audio.hidden = false;
+    audio.controls = true;
+  }
 
   // The wave: how loud the call is, 20 numbers per second (made by tools/make-call-wave.py).
   fetch(box.dataset.wave)
-    .then((response) => response.json())
-    .then((data) => { peaks = data.peaks; perSecond = data.perSecond; length = data.seconds; draw(); });
+    .then((response) => {
+      if (!response.ok) throw new Error(`The call's wave didn't load (${response.status})`);
+      return response.json();
+    })
+    .then((data) => {
+      if (!Array.isArray(data.peaks) || !(data.perSecond > 0) || !(data.seconds > 0)) throw new Error("The call's wave file is broken");
+      peaks = data.peaks; perSecond = data.perSecond; length = data.seconds;
+      draw();
+    })
+    .catch((error) => {
+      console.error(error);
+      plainPlayer();
+    });
 
   const speakerAt = (t) => lines.find((l) => l.who !== "app" && t >= l.start && t <= l.end + 0.15);
   const inBleep = (t) => bleeps.some(([from, to]) => t >= from && t <= to);
@@ -667,7 +697,7 @@ function callPlayer(box) {
     const x = (mark.x1 + mark.x2) / 2 - w / 2, y = middle - h - 9;
     ctx.fillStyle = "#0c0d0f";
     ctx.strokeStyle = `rgb(69 212 131 / ${0.7 * alpha})`;
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); roundedBox(ctx, x, y, w, h, 6); ctx.fill(); ctx.stroke();
     ctx.globalAlpha = alpha;
     if (logo.complete) ctx.drawImage(logo, x + 9, y + 5, 12, 12);
     ctx.fillStyle = "#45d483";
@@ -706,7 +736,7 @@ function callPlayer(box) {
     clock.textContent = asClock(time);
     canvas.setAttribute("aria-valuenow", Math.floor(time));
     canvas.setAttribute("aria-valuetext", `${asClock(time)} of ${asClock(length)}`);
-    const line = time > 0 ? lines.findLast((l) => l.start <= time) : undefined;
+    const line = time > 0 ? lines.filter((l) => l.start <= time).pop() : undefined;
     if (line === shown) return;
     shown = line;
     if (!line) { caption.dataset.who = ""; caption.replaceChildren(hint); return; }
@@ -729,9 +759,14 @@ function callPlayer(box) {
     audio.play().catch(() => box.classList.remove("is-loading"));
   }
 
-  // While the call plays, move the tape on every screen refresh.
+  // While the call plays, move the tape on every screen refresh. Only one loop runs at a
+  // time, even if the call is paused and played again quickly.
+  let looping = false;
   function loop() {
-    if (audio.paused) return;
+    if (audio.paused) {
+      looping = false;
+      return;
+    }
     time = audio.currentTime;
     draw(); update();
     requestAnimationFrame(loop);
@@ -741,7 +776,10 @@ function callPlayer(box) {
   audio.addEventListener("play", () => {
     box.classList.add("is-playing");
     button.setAttribute("aria-label", "Pause the call");
-    requestAnimationFrame(loop);
+    if (!looping) {
+      looping = true;
+      requestAnimationFrame(loop);
+    }
   });
   audio.addEventListener("pause", () => {
     box.classList.remove("is-playing", "is-loading");
@@ -754,6 +792,7 @@ function callPlayer(box) {
   // Drag the tape to move through the call; a tap plays or pauses.
   // With less motion, a tap jumps straight to that point instead.
   canvas.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return; // only the main button, not a right-click
     drag = { x: e.clientX, from: time, moved: false };
     canvas.setPointerCapture(e.pointerId);
     if (calm) seek((e.offsetX / width) * length);
@@ -782,12 +821,18 @@ function callPlayer(box) {
     e.preventDefault();
   });
 
+  // Everything is ready: swap the browser's plain audio player for ours.
+  audio.controls = false;
+  audio.hidden = true;
+  box.querySelectorAll("[data-ui]").forEach((el) => (el.hidden = false));
+  box.classList.toggle("calm", calm);
+
   resize();
   update();
   window.addEventListener("resize", resize);
   document.fonts.ready.then(draw); // redraw once the code-style font is ready for the labels
 }
-document.querySelectorAll(".call").forEach(callPlayer);
+document.querySelectorAll(".call").forEach((box) => safely(() => callPlayer(box)));
 
 // 6. Gentle motion as you scroll. Things fade in once when they come into view, line
 // icons draw themselves, a line fills across the pillars like a route, and the result
@@ -896,4 +941,4 @@ function scrollMotion() {
     });
   });
 }
-scrollMotion();
+safely(scrollMotion);
