@@ -32,9 +32,9 @@ function phoneMenu() {
 safely(phoneMenu);
 
 // 2. Moving backgrounds, each drawn on a canvas behind the words. Sound ripples fill the
-// top of the page. Faint signal routes sit behind 02 With customers and faint light lines
-// behind 03 About, in the top-right part only. Each moves only while it's on screen, and
-// visitors who ask for less motion see one still picture.
+// top of the page. Faint signal routes sit behind the "With customers" section and faint
+// light lines behind "About", in the top-right part only. Each moves only while it's on
+// screen, and visitors who ask for less motion see one still picture.
 
 // The colors from the name in the header: green, teal, blue, violet, plus a soft white.
 const LIGHT = { green: [69, 212, 131], teal: [45, 212, 191], blue: [96, 165, 250], violet: [167, 139, 250], white: [226, 250, 236] };
@@ -63,7 +63,7 @@ function glowDot(color, size = 64) {
   return c;
 }
 
-// Light lines (behind 03 About): panels of thin vertical lines that glow, brighten and
+// Light lines (behind "About"): panels of thin vertical lines that glow, brighten and
 // fade out, some sharp and close, some soft and far away, like light through blinds.
 function lightLines() {
   const FAR = 0.35; // the far panels are drawn at a third of the size, then stretched, which blurs them
@@ -147,7 +147,7 @@ function lightLines() {
   };
 }
 
-// Signal routes (behind 02 With customers): a dim grid of dots with routes on it. Blue
+// Signal routes (behind "With customers"): a dim grid of dots with routes on it. Blue
 // pulses (calls coming in) run along the routes into one hub (the app), and green pulses
 // (the work it sends out) leave it on the other side. Like a call going through one of
 // Bruno's systems.
@@ -911,36 +911,42 @@ function scrollMotion() {
     fillRoute();
   }
 
-  // Money and percent results ("$800", "+7%") count up from 0 the first time they show.
-  // Results with an arrow ("300 → 30") stay still: the arrow already shows the change,
-  // and counting made the line longer, so phones wrapped it and the page jumped.
-  // Screen readers get the finished sentence right away.
+  // Money and percent results ("$800", "+7%") count up the first time they show, from the
+  // smallest number with as many digits (100 for 800, 10 for 41, 0 for 7), so the line
+  // never gets longer while it counts and the page doesn't jump. Only the first number
+  // counts. The rest of the line stays exactly as written, so in "41% for ~$3/mo" the
+  // $3 never shows as $0. Results with an arrow ("300 → 30") stay
+  // still: the arrow already shows the change, and counting made the line longer, so
+  // phones wrapped it and the page jumped. Screen readers get the finished sentence
+  // right away.
   const counted = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       counted.unobserve(entry.target);
-      const { shown, parts, from } = entry.target.count;
+      const { shown, before, low, target, after } = entry.target.count;
       const start = performance.now(), length = 1400;
       (function tick(now) {
         const k = Math.min((now - start) / length, 1), ease = 1 - (1 - k) ** 3;
-        shown.textContent = parts.map((part, i) => (i % 2 ? Math.round(from[i] + (part - from[i]) * ease) : part)).join("");
+        shown.textContent = before + Math.round(low + (target - low) * ease) + after;
         if (k < 1) requestAnimationFrame(tick);
       })(start);
     });
   }, { threshold: 0.8 });
   document.querySelectorAll(".result-big").forEach((p) => {
     const sentence = p.textContent;
-    const parts = sentence.split(/(\d+)/); // the numbers end up in the odd places
-    if (parts.length < 2 || !/[$%]/.test(sentence) || sentence.includes("→")) return;
-    const from = parts.map((part, i) => (i % 2 ? 0 : part)); // numbers start at 0, words stay
+    const first = sentence.match(/\d+/); // the number that counts up
+    if (!first || !/[$%]/.test(sentence) || sentence.includes("→")) return;
+    const before = sentence.slice(0, first.index);
+    const after = sentence.slice(first.index + first[0].length);
     const said = document.createElement("span");
     said.className = "sr-only";
     said.textContent = sentence;
     const shown = document.createElement("span");
     shown.setAttribute("aria-hidden", "true");
-    shown.textContent = parts.map((part, i) => (i % 2 ? from[i] : part)).join("");
+    const low = first[0].length > 1 ? 10 ** (first[0].length - 1) : 0;
+    shown.textContent = before + low + after;
     setContent(p, said, shown);
-    p.count = { shown, parts: parts.map((part, i) => (i % 2 ? Number(part) : part)), from };
+    p.count = { shown, before, low, target: Number(first[0]), after };
     counted.observe(p);
   });
 

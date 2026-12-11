@@ -280,11 +280,106 @@
             </dl>
           </article>
 
-          <!-- Card 2: call scoring engine. The drawing follows one call from Twilio to Google Ads. -->
+          <!-- Card 2: telehealth text reminders for a medical practice. The drawing follows one
+               visit, with a made-up patient, from the EHR to the patient's phone and the owner's Slack. -->
           <article class="card card-offset" aria-labelledby="work-2">
             <div class="card-head">
+              <p class="card-kicker">Healthcare automation</p>
+              <h3 class="card-title" id="work-2">HIPAA-compliant AWS robot for telehealth</h3>
+              <p class="card-desc">A medical practice with 8 providers runs about 328 video visits a month, and patients were missing them because they lost the video link. I connected its EHR (DrChrono) and phone system (RingCentral) on AWS, so each patient gets texts from the practice's own number, with the link 28 minutes before the visit. Every text shows up in the owner's Slack.</p>
+            </div>
+
+            <div class="card-show">
+              <figure class="drawing" data-sequence>
+                <div class="screen" role="img" aria-label="Drawing with a made-up patient: one video visit moves through six steps. DrChrono, the practice's EHR, has Maria's video visit at 3:00 PM, in English, with its link ready. The reminder robot on AWS Lambda checks every minute: Maria isn't on the do-not-text list and hasn't had this text yet. RingCentral sends the texts from the practice's own number: the day before, at 2:32 PM with the video link, and at 2:55 PM. Maria's phone shows the day-before text: Hi Maria, reminder: your video visit is tomorrow at 3:00 PM. Reply OK to confirm. She replies OK. The next day: Hi Maria, here's your video link for 3:00 PM. The owner's Slack shows each text about 3 seconds later, and Maria's OK as a green check. At 7 PM a report checks the day's texts against the calendar: all matched.">
+                  <div class="screen-bar">
+                    <span>Maria's video visit · 3:00 PM</span>
+                    <span class="muted">Tue</span>
+                  </div>
+                  <ol class="pipe">
+                    <li data-step>
+                      <span class="node"><img src="img/logos/drchrono.png" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">DrChrono</span><span class="pipe-v">The practice's EHR has the visit</span></p>
+                        <p class="chips"><span>Video visit · 3:00 PM</span><span>English</span><span>Link ready</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/aws-lambda.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">AWS Lambda</span><span class="pipe-v">Reminder robot checks every minute</span></p>
+                        <p class="chips"><span>Not on the STOP list</span><span>Not texted yet</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/ringcentral.png" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">RingCentral</span><span class="pipe-v">Texts from the practice's number</span></p>
+                        <p class="chips"><span>Day before</span><span>2:32 PM · link</span><span>2:55 PM</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/icons/phone.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Maria's phone</span></p>
+                        <p class="sms"><span class="sms-in">Hi Maria, reminder: your video visit is tomorrow at 3:00 PM. Reply OK to confirm.</span><span class="sms-out">OK</span><span class="sms-in">Hi Maria, here's your video link for 3:00 PM.</span></p>
+                      </div>
+                    </li>
+                    <li data-step>
+                      <span class="node"><img src="img/logos/slack.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">Owner's Slack</span><span class="pipe-v">Each text, about 3 s later</span></p>
+                        <p class="chips"><span class="good">✓ Maria replied OK</span></p>
+                      </div>
+                    </li>
+                    <li data-step class="done">
+                      <span class="node"><img src="img/icons/clock.svg" alt="" width="18" height="18"></span>
+                      <div class="pipe-body">
+                        <p class="pipe-head"><span class="pipe-k">7 PM report</span><span class="pipe-v">Checks texts against the calendar</span></p>
+                        <p class="chips"><span class="good">All matched</span></p>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+                <figcaption>Sample data</figcaption>
+              </figure>
+
+              <div class="result">
+                <p class="result-label">Result</p>
+                <!-- &#8288; and &nbsp; keep "~$3/mo on AWS" together when a phone wraps the line -->
+                <p class="result-big">Attendance up 41% for ~$3/&#8288;mo&nbsp;on&nbsp;AWS</p>
+                <p class="result-text">In its first 3 days live, video visit attendance averaged 41% higher than over the 12 months before. 0 failed texts since go-live, and AWS costs about $3 a month.</p>
+              </div>
+            </div>
+
+            <dl class="specs">
+              <div>
+                <dt>Tech</dt>
+                <dd><ul class="logo-tags">
+                  <li><img src="img/logos/python.svg" alt="" width="15" height="15">Python</li>
+                  <li><img src="img/logos/aws-lambda.svg" alt="" width="15" height="15">AWS Lambda</li>
+                  <li><img src="img/logos/aws-dynamodb.svg" alt="" width="15" height="15">DynamoDB</li>
+                  <li><img src="img/logos/aws-eventbridge.svg" alt="" width="15" height="15">EventBridge</li>
+                  <li><img src="img/logos/aws-cloudwatch.svg" alt="" width="15" height="15">CloudWatch</li>
+                  <li><img src="img/logos/drchrono.png" alt="" width="15" height="15">DrChrono API</li>
+                  <li><img src="img/logos/ringcentral.png" alt="" width="15" height="15">RingCentral API</li>
+                  <li><img src="img/logos/slack.svg" alt="" width="15" height="15">Slack API</li>
+                </ul></dd>
+              </div>
+              <div>
+                <dt>Requirements</dt>
+                <dd><ul class="req-tags">
+                  <li>HIPAA safeguards</li><li>OAuth 2.0 and JWT sign-ins</li><li>SMS opt-outs (STOP)</li><li>Scheduled jobs</li><li>Monitoring and alarms</li><li>A careful go-live</li>
+                </ul></dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Card 3: call scoring engine. The drawing follows one call from Twilio to Google Ads. -->
+          <article class="card" aria-labelledby="work-3">
+            <div class="card-head">
               <p class="card-kicker">AI and data</p>
-              <h3 class="card-title" id="work-2">AI call scoring engine that tells Google Ads which calls made money</h3>
+              <h3 class="card-title" id="work-3">AI call scoring engine that tells Google Ads which calls made money</h3>
               <p class="card-desc">Every call from an ad gets transcribed on Cloudflare, then OpenAI scores it for price pushback, mood and whether the caller took the quote, and tags the city, day and time. At the end of each day a timed worker matches calls to real jobs, adjusts each call's value and uploads only the converted leads to Google Ads.</p>
             </div>
 
@@ -370,11 +465,11 @@
             </dl>
           </article>
 
-          <!-- Card 3: Towbook revenue report. The drawing follows one day: Slack → Worker → Towbook → owner's PDF. -->
-          <article class="card" aria-labelledby="work-3">
+          <!-- Card 4: Towbook revenue report. The drawing follows one day: Slack → Worker → Towbook → owner's PDF. -->
+          <article class="card card-offset" aria-labelledby="work-4">
             <div class="card-head">
               <p class="card-kicker">Browser automation</p>
-              <h3 class="card-title" id="work-3">Browser robot that turns Towbook jobs into a daily ad profit report</h3>
+              <h3 class="card-title" id="work-4">Browser robot that turns Towbook jobs into a daily ad profit report</h3>
               <p class="card-desc">A Slack bot sends the day's unique ad calls to a Cloudflare Worker. The Worker uses Puppeteer to log in to the towing company's Towbook, finds each call's job, and works out the revenue after card fees. The owner gets a daily PDF with the ad calls, the revenue they brought, the day's total revenue and the ad spend.</p>
             </div>
 
@@ -464,11 +559,11 @@
             </dl>
           </article>
 
-          <!-- Card 4: automations moved onto serverless code. -->
-          <article class="card card-offset" aria-labelledby="work-4">
+          <!-- Card 5: automations moved onto serverless code. -->
+          <article class="card" aria-labelledby="work-5">
             <div class="card-head">
               <p class="card-kicker">Architecture</p>
-              <h3 class="card-title" id="work-4">Moved our automations onto serverless code and cut about $800 a month</h3>
+              <h3 class="card-title" id="work-5">Moved our automations onto serverless code and cut about $800 a month</h3>
               <p class="card-desc">Rebuilt about 50 Zapier, n8n and Integrately automations as Cloudflare Workers and Slack bots. Also moved client websites from WordPress, Webflow and Unbounce to GitHub and Cloudflare.</p>
             </div>
 
@@ -517,11 +612,11 @@
             </dl>
           </article>
 
-          <!-- Card 5: solar pipelines (wide card on big screens: words left, drawing right) -->
-          <article class="card card-wide" aria-labelledby="work-5">
+          <!-- Card 6: solar pipelines -->
+          <article class="card card-offset" aria-labelledby="work-6">
             <div class="card-head">
               <p class="card-kicker">CRM integrations</p>
-              <h3 class="card-title" id="work-5">Pipelines built from the ground up</h3>
+              <h3 class="card-title" id="work-6">Pipelines built from the ground up</h3>
               <p class="card-desc">The solar company started with no systems, so I built every integration. Won deals in our Pipedrive went into the installers' Salesforce through their API, so each project was tracked from equipment to install. UtilityAPI let homeowners share their power bill history online.</p>
             </div>
 

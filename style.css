@@ -180,7 +180,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .two-tone { font-size: clamp(1.5rem, 2.7vw, 2.375rem); line-height: 1.22; letter-spacing: -.025em; max-width: 46rem; }
 .two-tone h2, .two-tone p { display: inline; font: inherit; }
 .two-tone p { color: var(--muted); }
-/* 01 on computers: the headline on its own line, then the gray sentence on the next,
+/* "At work" on computers: the headline on its own line, then the gray sentence on the next,
    same size. Phones and tablets keep the two running together. */
 @media (min-width: 60.0625rem) {
   .two-tone.with-sub h2, .two-tone.with-sub p { display: block; }
@@ -440,33 +440,27 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .db-foot { display: flex; align-items: center; gap: .55rem; padding: .75rem 1rem; border-top: 1px solid var(--line); color: var(--muted); opacity: .3; transition: opacity .35s, color .35s; }
 .db-foot.on { opacity: 1; color: #c9ccd1; }
 
-/* The cards in 01 have two layouts on computers. "row-layout" (the one in use) puts each
-   card on its own row; without it they sit in two columns. To switch back to two columns,
-   remove "row-layout" from <div class="cards row-layout"> in index.html. Phones and
-   tablets stack the cards either way. */
+/* Telehealth drawing: the texts on the patient's phone, and her "OK" reply */
+.sms { display: grid; gap: .35rem; margin-top: .5rem; }
+.sms span { width: fit-content; max-width: 88%; padding: .4rem .65rem; border-radius: 12px; font-size: .75rem; line-height: 1.4; }
+.sms .sms-in { justify-self: start; border-bottom-left-radius: 4px; background: #1d2025; color: #dfe1e5; }
+.sms .sms-out { justify-self: end; border-bottom-right-radius: 4px; background: rgb(69 212 131 / .16); color: var(--green); }
 
-/* Two columns: the last card spans the full width, words and tech on the left,
-   drawing and result on the right */
-.card-wide {
-  grid-column: 1 / -1;
-  margin-top: 7rem; /* clears the lowered card above it */
-  display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 2.5rem;
-  grid-template-areas: "head show" "specs show";
-  grid-template-rows: auto 1fr;
-}
-.card-wide .card-head { grid-area: head; }
-.card-wide .card-show { grid-area: show; }
-.card-wide .drawing { margin-top: 0; }
-.card-wide .specs { grid-area: specs; align-self: end; }
+/* The "At work" cards have two layouts on computers. "row-layout" (the one in use) puts each
+   card on its own row; without it they sit in two columns, and every second card sits a
+   little lower (card-offset). To switch back to two columns, remove "row-layout" from
+   <div class="cards row-layout"> in index.html. Phones and tablets stack the cards
+   either way. */
 
 /* Row layout: words on the left from the top (title, sentences, call player, Tech and
    Requirements), drawing and result on the right. Any space left under the words is
    kept for a call to action or a demo video later. */
 @media (min-width: 60.0625rem) {
-  .cards.row-layout { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 4.5rem; } /* same space under the headline as 02 */
-  .at-work .two-tone { max-width: none; } /* 01's headline runs as wide as the cards under it */
+  .cards:not(.row-layout) { padding-bottom: 7rem; } /* two columns: room for the last card, which sits 7rem lower */
+  .cards.row-layout { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 4.5rem; } /* same space under the headline as the "With customers" section */
+  .at-work .two-tone { max-width: none; } /* the "At work" headline runs as wide as the cards under it */
   .cards.row-layout .card {
-    margin-top: 0; transform: none; padding: 2rem;
+    transform: none; padding: 2rem;
     display: grid; column-gap: 2.75rem; align-items: start;
     grid-template-columns: .8fr 1.2fr; /* the drawing gets more room than the words */
     grid-template-rows: auto auto auto 1fr;
@@ -484,7 +478,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 
 /* Sections 4 to 7 share the same spacing and a thin line on top */
 .section { position: relative; padding-block: 7rem; border-top: 1px solid var(--line); }
-/* Faint moving backgrounds behind 02 and 03: top-right part only, fading out at the edges */
+/* Faint moving backgrounds behind the "With customers" and "About" sections: top-right part only, fading out at the edges */
 .bg-fx {
   position: absolute; top: 0; right: 0; z-index: 0;
   width: min(60%, 52rem); height: 30rem; opacity: .45; pointer-events: none;
@@ -510,7 +504,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 .bullets li { position: relative; padding-left: 1.15rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 1.5px; border-radius: 1px; background: var(--green); }
 
-/* 5. About: photo under the big 03, words on the right */
+/* 5. About: photo under the big section number, words on the right */
 .photo { display: block; width: 11rem; height: auto; aspect-ratio: 1; margin: 2.5rem 0 0 6px; border-radius: 50%; outline: 1px solid var(--line-2); outline-offset: 6px; }
 .about-main { min-width: 0; }
 .about-title { font-weight: 400; font-size: clamp(1.5rem, 2.7vw, 2.375rem); line-height: 1.22; letter-spacing: -.025em; }
@@ -707,10 +701,8 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .pillar:nth-child(n+3) { border-top: 1px solid var(--line); }
   .section-head { grid-template-columns: 1fr; gap: 1rem; }
   .big-num { font-size: 4.5rem; margin-top: .75rem; }
-  .cards { grid-template-columns: 1fr; margin-top: 3rem; } /* same space under the headline as 02 */
+  .cards { grid-template-columns: 1fr; margin-top: 3rem; } /* same space under the headline as the "With customers" section */
   .card-offset { transform: none; }
-  .card-wide { display: block; margin-top: 0; }
-  .card-wide .drawing { margin-top: 1.5rem; }
   .card-title { max-width: 36rem; }
   .points { grid-template-columns: 1fr; margin-top: 3rem; }
   .photo { width: 9rem; margin-top: 1.75rem; }

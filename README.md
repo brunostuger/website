@@ -9,7 +9,7 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 ## How it's built
 
 - Plain HTML, CSS and JavaScript. No framework and no build step: the files in this folder are the site.
-- The HTML, CSS and JavaScript come to about 36 KB compressed. Fonts are served from the site itself. The only outside file is Cloudflare's visitor counter (Web Analytics), which uses no cookies.
+- The HTML, CSS and JavaScript come to about 35 KB compressed (Brotli). Fonts are served from the site itself. The only outside file is Cloudflare's visitor counter (Web Analytics), which uses no cookies.
 - All the motion is hand-written, with no animation library: canvas for the moving backgrounds, CSS and a little JavaScript for the rest.
 - If a visitor's device is set to "reduce motion", the animations turn off and every drawing shows its finished picture. The call player then shows the whole call as one still wave instead of scrolling it.
 - The call player loads the 0.8 MB recording only when someone presses play.
@@ -37,7 +37,7 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 | `bruno-stuger-resume.pdf` | My resume |
 | `worker.js` | Sends the call recording in pieces, so it plays on iPhones and you can jump ahead |
 | `wrangler.jsonc` | Cloudflare settings: the site's name, its web addresses, and which requests go to `worker.js` |
-| `tests/` | Tests for `worker.js` that run on any computer with Node.js |
+| `tests/` | Tests for `worker.js` and for the pages' links, pictures and headings, that run on any computer with Node.js |
 | `.assetsignore` | Files that stay off the live site, like the READMEs, the tools and the tests |
 | `.gitignore` | Files git never saves, like secret files and Mac folder settings |
 
@@ -51,7 +51,7 @@ Any static file server works. With Node.js installed, run this inside the folder
 npx http-server -a 127.0.0.1 -p 4324 -c-1
 ```
 
-Then open http://localhost:4324. The tests for `worker.js` run with `node --test tests/`.
+Then open http://localhost:4324. The tests run with `node --test tests/`.
 
 ## Credits
 
