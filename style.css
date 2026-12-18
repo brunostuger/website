@@ -588,8 +588,6 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
 .footer-logo { flex: none; display: block; width: 8.5rem; height: auto; }
 .footer-row { display: flex; flex-wrap: wrap; gap: .5rem 0; font: 400 .8125rem var(--mono); color: var(--muted); }
 .footer-row li + li::before { content: "·"; margin-inline: .75rem; color: #50565f; }
-.footer-row a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); }
-.footer-row a:hover { border-color: var(--green); }
 .footer-note { margin-top: .875rem; max-width: 46rem; font-size: .75rem; line-height: 1.5; color: var(--muted); }
 /* Phones: the logo goes above the words */
 @media (max-width: 40rem) {
