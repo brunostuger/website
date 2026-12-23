@@ -2,7 +2,7 @@
 
 Live at **[brunostuger.com](https://brunostuger.com)**.
 
-This is the code for my portfolio site. I'm a solutions engineer in Mexico City. I sell with live demos and build AI phone agents, API integrations and automations. The site shows that work, with drawings that play each workflow step by step and a real test call to the AI phone dispatcher I built for towing companies.
+This is the code for my portfolio site. I'm a solutions engineer in Mexico City. I sell with live demos and build AI phone agents, API integrations and automations. The site shows that work, with drawings that play each workflow step by step and a real test call to the AI phone dispatcher I built for towing companies. You can also call a live demo of that dispatcher, for a made-up towing company, at [brunostuger.com/voice](https://brunostuger.com/voice).
 
 I built it with the help of Claude Code, Anthropic's coding tool. I decided what the site says and how it looks, Claude Code helped write the code, and I can explain every part of it.
 
@@ -18,6 +18,7 @@ I built it with the help of Claude Code, Anthropic's coding tool. I decided what
 
 - Cloudflare Workers serves the files from its network. `www.brunostuger.com` forwards to `brunostuger.com`, and every visit uses https.
 - A git hook on my computer uploads the site with Wrangler, Cloudflare's command-line tool, every time I push to GitHub. Each version on Cloudflare is labeled with the commit it came from. Before uploading, the hook checks that GitHub has nothing newer, that `worker.js` and `wrangler.jsonc` are the versions I reviewed, and that there are only plain files (no links to other files, no secret files). A practice push (`git push --dry-run`) uploads nothing.
+- [brunostuger.com/voice](https://brunostuger.com/voice), the live demo of the AI dispatcher, is a separate project with its own Worker and its own repo, [voice-agent](https://github.com/brunostuger/voice-agent). Cloudflare sends every address that starts with `/voice` there and everything else here.
 - There's one small piece of server code, `worker.js`. Cloudflare's file hosting always sends whole files, but audio players ask for one piece at a time, and Safari on iPhones won't play audio without that. So requests for the call recording go through `worker.js`, which sends just the piece asked for.
 
 ## What's in here

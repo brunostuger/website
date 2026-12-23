@@ -299,6 +299,8 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .call-title { font-weight: 500; font-size: 1rem; line-height: 1.3; }
 .call-meta { margin-top: .2rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+/* "Try it yourself": opens the live demo, at the right end of the player's top row */
+.call-try { flex: none; margin-left: auto; }
 .call-tape {
   position: relative; margin: 1.1rem -1.75rem 0; border-block: 1px solid var(--line);
   background: linear-gradient(90deg, transparent, rgb(69 212 131 / .05) 50%, transparent), #0c0d0f;
@@ -753,6 +755,13 @@ body:has(.pdf-dialog[open]) { overflow: hidden; }
   .lanes { padding-inline: .8rem; }
   .convo { padding-inline: .8rem; }
   .convo li { max-width: 92%; }
+  /* The player's top row: the small line runs under both the title and the "Try it yourself" button */
+  .call-top { display: grid; grid-template-columns: auto 1fr auto; gap: 0 .75rem; }
+  .call-top > div { display: contents; }
+  .call-play { grid-row: 1 / span 2; }
+  .call-title { grid-column: 2; }
+  .call-try { grid-area: 1 / 3; }
+  .call-meta { grid-column: 2 / -1; }
   .call-tape { margin-inline: -1.25rem; }
   .call-wave { height: 5rem; }
   .call-lines li { grid-template-columns: 2.4rem 1fr; row-gap: .15rem; }

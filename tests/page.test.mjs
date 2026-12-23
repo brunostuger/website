@@ -35,6 +35,7 @@ function localFiles(text) {
   return found
     .map((path) => path.replace(/^https:\/\/brunostuger\.com\//, "/"))
     .filter((path) => !/^(https?|mailto|tel|data):/.test(path) && !path.startsWith("#"))
+    .filter((path) => path !== "/voice") // the voice agent demo: another project serves that address
     .map((path) => decodeURIComponent(path.split(/[?#]/)[0]).replace(/^\//, "") || "index.html");
 }
 const ids = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -71,4 +72,12 @@ test("every picture on the home page has alt text, even if it's empty", () => {
   const imgs = [...read("index.html").matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
   assert.ok(imgs.length > 0);
   assert.deepEqual(imgs.filter((tag) => !/\salt="/.test(tag)), []);
+});
+
+test("the dispatcher card links to the live demo, in a new tab", () => {
+  const card = read("index.html").match(/<article[^>]*aria-labelledby="work-1"[\s\S]*?<\/article>/)[0];
+  const link = card.match(/<a\b[^>]*href="https:\/\/brunostuger\.com\/voice"[^>]*>/);
+  assert.ok(link, "no link to the demo on the dispatcher card");
+  assert.match(link[0], /\starget="_blank"/);
+  assert.match(link[0], /\srel="noopener"/);
 });
